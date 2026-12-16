@@ -16,11 +16,13 @@ function t(key: keyof typeof ui[typeof defaultLang]) {
 <BaseLayout title={t('about.title')}>
 
 <!-- Zelfde beige als "Dit is mijn verhaal" eronder, zodat er geen witte strook tussen zit -->
-<section class="w-screen bg-[#FFFDFA] px-6 py-10">
+<!-- Over de volle breedte (geen witte ruimte links, rechts en boven), net als de headers op de andere pagina's;
+     alleen de onderkant is rond -->
+<section class="w-full bg-[#FFFDFA] pb-10">
 
   <!-- OUTER HERO -->
-  <!-- Mobiel: hoogte volgt de inhoud (geen leeg blauw vlak onder de tekst); desktop minimaal 90% schermhoogte -->
-  <div class="relative w-full md:min-h-[90vh] overflow-hidden rounded-[50px] flex flex-col md:flex-row">
+  <!-- Mobiel: hoogte volgt de inhoud (geen leeg blauw vlak onder de tekst); desktop schermhoog (was 90%), zodat er meer van de foto in beeld is -->
+  <div class="relative w-full md:min-h-[100svh] overflow-hidden rounded-b-[60px] flex flex-col md:flex-row md:rounded-b-[80px]">
 
     <!-- LEFT IMAGE (UNCHANGED) -->
     <div class="relative w-full md:w-1/2 min-h-[40vh] md:min-h-full">

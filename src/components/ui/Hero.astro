@@ -32,19 +32,16 @@ const usedTerms = terms.filter((term) => parts.some((p) => p.term === term));
 <!-- Mobiel: precies één 9:16-beeld hoog. Desktop: schermhoog (minimaal 640px), zelfde als community -->
 <section class="hero relative flex aspect-[9/16] overflow-hidden md:aspect-auto md:h-[100svh] md:min-h-[640px] rounded-b-[60px] bg-[#0F7C82] md:rounded-b-[80px]">
 
-  <!-- Foto: Sydney Opera House (was eerst de header van For Brands; die heeft nu de supfoto).
-       Mobiel: staande foto van dezelfde dag (about/sydney-opera.jpg), zodat je veel meer van het gebouw ziet.
-       Desktop: liggende foto, uitsnede op 55%: tussenweg tussen de daken van het Opera House en jou van top tot teen -->
-  <picture>
-    <source media="(max-width: 767px)" srcset="/images/about/sydney-opera.jpg" />
-    <img
-      src="/images/australia/opera.jpg"
-      alt="Sydney Opera House"
-      class="hero-photo absolute inset-0 h-full w-full object-cover object-center md:object-[center_55%]"
-      loading="eager"
-      fetchpriority="high"
-    />
-  </picture>
+  <!-- Foto: Sydney Opera House. Mobiel en desktop dezelfde liggende foto: jij links, kijkend naar de tekst rechts.
+       Mobiel: uitsnede op 41% van links, zodat je in het linkerdeel van het scherm staat.
+       Desktop: uitsnede op 70% hoogte -->
+  <img
+    src="/images/australia/opera.jpg"
+    alt="Sydney Opera House"
+    class="hero-photo absolute inset-0 h-full w-full object-cover object-[41%_center] md:object-[center_70%]"
+    loading="eager"
+    fetchpriority="high"
+  />
 
   <!-- Donkere laag: lichte basis, sterker aan de rechterkant achter de tekst en bovenin voor het menu -->
   <div class="absolute inset-0 bg-black/10"></div>
@@ -54,20 +51,21 @@ const usedTerms = terms.filter((term) => parts.some((p) => p.term === term));
   <!-- Inhoud -->
   <!-- Op mobiel gecentreerd; titel op dezelfde hoogte als de hero-titel op For Brands (nagemeten op 430×932).
        Vanaf tablet: tekstblok rechts, net als op For Brands (links staat de persoon op de foto) -->
-  <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 pb-20 pt-[6.5rem] text-center md:pb-24 md:pl-12 md:pr-4 md:pt-32 md:text-left lg:pr-0">
-    <div class="hero-content mx-auto max-w-2xl md:ml-auto md:mr-0 md:max-w-xl">
+  <!-- Mobiel: tekst in de rechterhelft (jij staat links), onderin naast je. Desktop: verticaal in het midden -->
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-end px-5 pb-16 pt-[6.5rem] text-left md:justify-center md:px-6 md:pb-24 md:pl-12 md:pr-4 md:pt-32 lg:pr-0">
+    <div class="hero-content ml-auto w-[60%] md:mr-0 md:w-auto md:max-w-xl">
       <!-- handgeschreven accent boven de titel (alleen vanaf tablet; op mobiel weggelaten) -->
       <p class="font-neucha mb-5 hidden items-center md:flex justify-center gap-3 text-xl leading-none text-[#8EE3DF] md:justify-start md:text-2xl">
         <span class="hidden h-px w-10 bg-[#8EE3DF] md:block" aria-hidden="true"></span>
         {t('hero.title2')}
       </p>
 
-      <h1 class="hero-shadow text-5xl font-bold leading-[0.95] tracking-tight text-white [text-wrap:balance] md:text-7xl">
+      <h1 class="hero-shadow text-[2.1rem] font-bold leading-[0.95] tracking-tight text-white [text-wrap:balance] md:text-7xl">
         {t('hero.title1')}
       </h1>
       <!-- ondertitel onder de grote titel: smal gehouden zodat hij in twee ongeveer even lange regels breekt -->
       <!-- klik op "short-form" of "mobile-first" → korte uitleg verschijnt onder de ondertitel -->
-      <p class="hero-shadow relative mx-auto mt-5 max-w-[22rem] whitespace-pre-line text-base font-normal leading-relaxed text-white/90 [text-wrap:balance] md:mx-0 md:mt-6 md:max-w-[30rem] md:text-lg">
+      <p class="hero-shadow relative mt-3 whitespace-pre-line text-sm font-normal leading-relaxed text-white/90 [text-wrap:balance] md:mt-6 md:max-w-[30rem] md:text-lg">
         {parts.map((p) => p.term ? (
           <button
             type="button"
@@ -89,17 +87,18 @@ const usedTerms = terms.filter((term) => parts.some((p) => p.term === term));
       </p>
 
       <!-- Beide knoppen even breed (vaste 13rem), zodat "Bekijk bestemmingen" niet groter is dan "Ontdek meer" -->
-      <div class="mt-8 flex md:mt-10 flex-wrap items-center justify-center gap-3 md:justify-start">
+      <!-- Mobiel: onder elkaar in de rechterhelft (zo breed als de kolom, max. 13rem) -->
+      <div class="mt-5 flex flex-wrap items-center justify-start gap-2 md:mt-10 md:gap-3">
         <a
           href="#ontdek"
-          class="inline-flex w-[13rem] items-center justify-center gap-2 rounded-full border-2 border-white bg-white px-4 py-3 text-sm font-semibold text-[#0F7C82] shadow-lg transition-all duration-300 hover:bg-[#1CABB0] hover:text-white hover:border-[#1CABB0]"
+          class="inline-flex w-full max-w-[13rem] items-center justify-center gap-2 rounded-full border-2 border-white bg-white px-4 py-2.5 md:w-[13rem] md:py-3 text-sm font-semibold text-[#0F7C82] shadow-lg transition-all duration-300 hover:bg-[#1CABB0] hover:text-white hover:border-[#1CABB0]"
         >
           {t('hero.cta.primary')}
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
         </a>
         <a
-          href={`/${lang}/destinations`}
-          class="inline-flex w-[13rem] items-center justify-center gap-2 rounded-full border-2 border-white/60 px-4 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-white hover:text-[#0F7C82] hover:border-white"
+          href={`/${lang}/contact`}
+          class="inline-flex w-full max-w-[13rem] items-center justify-center gap-2 rounded-full border-2 border-white/60 px-4 py-2.5 md:w-[13rem] md:py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-white hover:text-[#0F7C82] hover:border-white"
         >
           {t('hero.cta.secondary')}
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -113,7 +112,7 @@ const usedTerms = terms.filter((term) => parts.some((p) => p.term === term));
     href="https://www.google.com/maps/search/?api=1&query=Sydney+Opera+House,+Sydney,+Australia"
     target="_blank"
     rel="noopener noreferrer"
-    class="absolute bottom-10 right-10 z-10 flex items-center gap-2 rounded-full bg-black/20 px-4 py-2 text-white/90 backdrop-blur-sm transition hover:bg-black/40"
+    class="absolute bottom-5 left-5 z-10 md:bottom-10 md:left-auto md:right-10 flex items-center gap-2 rounded-full bg-black/20 px-4 py-2 text-white/90 backdrop-blur-sm transition hover:bg-black/40"
   >
     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>

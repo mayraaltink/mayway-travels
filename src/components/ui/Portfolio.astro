@@ -11,6 +11,7 @@ import { ui, defaultLang } from '../../i18n/ui';
 import { featured as allFeatured, more as allMore } from '../../data/portfolio';
 import CarouselControls from './CarouselControls.astro';
 import ReelCard from './ReelCard.astro';
+import PlatformIcons from './PlatformIcons.astro';
 
 const { variant = 'full' } = Astro.props as { variant?: 'full' | 'home' };
 const isHome = variant === 'home';
@@ -51,25 +52,42 @@ const featuredCols = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-col
 <section id={isHome ? 'projects' : 'portfolio'} class="scroll-mt-20 bg-[#0F7C82] py-16 text-white md:py-28">
   <div data-carousel class:list={['mx-auto px-6', isHome ? 'max-w-5xl' : 'max-w-6xl']}>
 
-    <!-- Kop -->
-    <div>
-      <p class="text-xs uppercase tracking-[0.2em] text-white/80">{t('portfolio.eyebrow')}</p>
-      <h2 class="mt-3 text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">{t('portfolio.title')}</h2>
-    </div>
+    <!-- Kop. Homepagina: "De kracht van short-form content" met de uitleg (was eerst een los blok met een telefoon) -->
+    {isHome ? (
+      <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-end md:gap-16">
+        <div>
+          <h2 class="text-4xl font-normal leading-[1.05] tracking-tight md:text-5xl">
+            <span class="block">{t('portfolio.home.title')}</span>
+            <b class="block font-semibold">{t('portfolio.home.titleBold')}</b>
+          </h2>
+        </div>
+        <p class="text-[15px] leading-relaxed text-white/85 md:text-base">{t('portfolio.home.intro')}</p>
+      </div>
+    ) : (
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-white/80">{t('portfolio.eyebrow')}</p>
+        <h2 class="mt-3 text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">{t('portfolio.title')}</h2>
+      </div>
+    )}
 
-    <!-- Uitgelichte video's (staand, zoals Reels). Mobiel: swipen, desktop: rij -->
+    <!-- Uitgelichte video's (staand, zoals Reels). Mobiel: swipen, desktop: rij.
+         Homepagina: links op halve hoogte van de eerste video de iconen van de socials, onder elkaar
+         (niet onderaan, want daar staan het merk en de titel). -->
     <div data-carousel-track class:list={['-mx-6 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 md:mt-14 md:gap-4 lg:mx-0 lg:grid lg:overflow-visible lg:px-0 lg:pb-0', featuredCols]}>
       {featured.map((item, i) => (
-        <ReelCard
-          href={item.href}
-          cover={item.src}
-          video={item.videoUrl}
-          views={item.views}
-          brand={item.brand}
-          title={item.title}
-          viewLabel={t('portfolio.view')}
-          class:list={['w-full shrink-0 snap-center sm:w-[40%] sm:snap-start lg:w-auto', { 'lg:translate-y-8': i % 2 === 1 }]}
-        />
+        <div class:list={['relative w-full shrink-0 snap-center sm:w-[40%] sm:snap-start lg:w-auto', { 'lg:translate-y-8': i % 2 === 1 }]}>
+          <ReelCard
+            href={item.href}
+            cover={item.src}
+            video={item.videoUrl}
+            views={item.views}
+            brand={item.brand}
+            title={item.title}
+            viewLabel={t('portfolio.view')}
+            class="w-full"
+          />
+          {isHome && i === 0 && <PlatformIcons tone="white" class="absolute -left-5 top-1/2 z-20 -translate-y-1/2 md:-left-6" />}
+        </div>
       ))}
     </div>
     <CarouselControls tone="light" class="lg:hidden" />
@@ -123,13 +141,21 @@ const featuredCols = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-col
     <!-- CTA -->
     <div class:list={['flex flex-wrap items-center justify-center gap-4', isHome ? 'mt-12 lg:mt-20' : 'mt-14']}>
       {isHome ? (
-        <a
-          href={`/${lang}/for-brands#portfolio`}
-          class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#15939a] transition hover:bg-[#1CABB0] hover:text-white"
-        >
-          {t('portfolio.all')}
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-        </a>
+        <>
+          <a
+            href={`/${lang}/short-form-video`}
+            class="inline-flex min-w-[13rem] items-center justify-center gap-2 rounded-full border-2 border-white bg-white px-7 py-2.5 text-sm font-semibold text-[#15939a] transition hover:border-[#1CABB0] hover:bg-[#1CABB0] hover:text-white"
+          >
+            {t('portfolio.home.cta')}
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+          <a
+            href={`/${lang}/for-brands#portfolio`}
+            class="inline-flex min-w-[13rem] items-center justify-center gap-2 rounded-full border-2 border-white/40 px-7 py-2.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-[#0F7C82]"
+          >
+            {t('portfolio.all')}
+          </a>
+        </>
       ) : (
       <a
         href="https://www.instagram.com/mayraaltink/"

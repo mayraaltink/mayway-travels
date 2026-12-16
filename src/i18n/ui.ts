@@ -43,7 +43,7 @@ export const ui = {
 'hero.shortForm.term': 'short-form',
 'hero.shortForm.definition': 'Short-form means short videos of up to a minute: the Reels, TikToks and YouTube Shorts you see while scrolling on your phone. Short, fast and straight to the point.',
 'hero.cta.primary': 'Discover more',
-'hero.cta.secondary': 'View destinations',
+'hero.cta.secondary': "Let's get acquainted",
 'hero.location': 'Sydney · Australia',
 
 // home services
@@ -75,9 +75,9 @@ export const ui = {
 
 'about.heading': 'Hi, I’m Mayra!',
 
-'about.intro.p1': "Curiosity, thinking outside the box and daring to try something different have always been part of how I live. They've taken me to extraordinary places and continue to shape the way I approach creativity and content creation.",
+'about.intro.p1': "I believe the best stories come from staying curious and daring to think outside the box. That mindset hasn't just taken me to special places, it's also the foundation of my creative view on brands, experiences and content.",
 
-'about.intro.p2': "After two and a half years in Australia, I've brought everything I love together in MAY WAYS: my passion for adventure, creative concepts and honest storytelling. From the first idea to the final edit, I love being involved in every step, turning real experiences into content that people want to be part of.",
+'about.intro.p2': "After two and a half years in Australia, everything comes together in MAY WAYS: my love for exploring, coming up with creative concepts and capturing special experiences in video content. From the first idea to the final edit and the visibility on your socials: I think along with you and translate the experience and message behind your brand into powerful content.",
 
 'about.intro.p3': '',
 
@@ -268,6 +268,10 @@ export const ui = {
 // portfolio
 'portfolio.eyebrow': 'Portfolio',
 'portfolio.title': 'My projects',
+'portfolio.home.title': 'The power of',
+'portfolio.home.titleBold': 'short-form content',
+'portfolio.home.intro': 'At MAY WAYS, we create short, powerful video content of 15 to 60 seconds for your socials. Vertical, mobile-first videos that grab attention, tell your brand story and bring your brand experience to life.',
+'portfolio.home.cta': 'Discover short-form content',
 'portfolio.view': 'Watch video',
 'portfolio.more': 'More content',
 'portfolio.photos': 'Photos',
@@ -917,8 +921,8 @@ fiji_intro_cta: "Start planning your trip",
 
 // ENGLISH
 'home.about.title': "Hi, I'm Mayra!",
-'home.about.p1': "Ever since I was young, I’ve loved capturing the feeling that makes an experience special. Whether it’s an unexpected hidden gem, a unique activity or a brand that dares to stand out, I’m always curious about the story behind it and how to bring that story to life through content that inspires and connects people.",
-'home.about.p2': "After more than two and a half years in Australia, my adventurous perspective shapes how I explore, create and tell stories.",
+'home.about.p1': "For more than five years, I’ve been capturing special moments through short-form video content. Whether it’s an unexpected hidden gem, a unique activity or a brand that dares to stand out, I love discovering the story behind it and turning it into creative content that inspires, connects and moves people.",
+'home.about.p2': "After more than two and a half years living in Australia, my adventurous perspective shapes how I explore, create and tell stories.",
 'home.about.cta': "Get to know me better",
 
 // New Zealand ////////////////////////////////////////////////////////////////
@@ -1180,7 +1184,7 @@ fiji_intro_cta: "Start planning your trip",
 'hero.shortForm.term': 'short-form',
 'hero.shortForm.definition': "Short-form betekent korte video's van maximaal een minuut: de Reels, TikToks en YouTube Shorts die je ziet als je door je telefoon scrolt. Kort, snel en meteen to the point.",
 'hero.cta.primary': 'Ontdek meer',
-'hero.cta.secondary': 'Bekijk bestemmingen',
+'hero.cta.secondary': 'Laten we kennismaken',
 'hero.location': 'Sydney · Australië',
 
 
@@ -1223,9 +1227,9 @@ fiji_intro_cta: "Start planning your trip",
 
 'about.title': 'Hi, Ik ben Mayra!',
 
-'about.intro.p1': 'Ik geloof dat de mooiste verhalen ontstaan door nieuwsgierig te zijn en out-of-the-box te durven gaan. Die instelling heeft me niet alleen op bijzondere plekken gebracht, maar vormt ook de basis van hoe ik naar het creatieve proces van content maken kijk.',
+'about.intro.p1': 'Ik geloof dat de mooiste verhalen ontstaan door nieuwsgierig te blijven en out-of-the-box te durven denken. Die instelling heeft me niet alleen op bijzondere plekken gebracht, maar vormt ook de basis van mijn creatieve kijk op merken, ervaringen en content.',
 
-'about.intro.p2': 'Na 2,5 jaar Australië komt alles samen in MAY WAYS: mijn liefde voor avontuur, creatieve concepten bedenken en die vastleggen. Van het eerste idee tot de laatste edit denk ik met je mee en vertaal ik échte ervaringen naar authentieke content die inspireert, verbindt en bijblijft.',
+'about.intro.p2': 'Na 2,5 jaar in Australië komt alles samen in MAY WAYS: mijn liefde voor ontdekken, het bedenken van creatieve concepten en het vastleggen van bijzondere ervaringen in videocontent. Van het eerste idee tot de laatste edit én de zichtbaarheid op jouw socials: ik denk met je mee en vertaal de beleving en boodschap achter jouw merk naar krachtige content.',
 
 'about.intro.p3': '',
 
@@ -1374,6 +1378,10 @@ fiji_intro_cta: "Start planning your trip",
 // portfolio
 'portfolio.eyebrow': 'Portfolio',
 'portfolio.title': 'Mijn projecten',
+'portfolio.home.title': 'De kracht van',
+'portfolio.home.titleBold': 'short-form content',
+'portfolio.home.intro': 'Bij MAY WAYS creëren we korte, krachtige videocontent van 15 tot 60 seconden voor jouw socials. Verticale, mobile-first video’s die de aandacht grijpen, jouw merkverhaal vertellen en de beleving van jouw merk tot leven brengen.',
+'portfolio.home.cta': 'Ontdek short-form content',
 'portfolio.view': 'Bekijk video',
 'portfolio.more': 'Meer content',
 'portfolio.photos': "Foto's",
@@ -1987,8 +1995,8 @@ fiji_intro_cta: "Begin met het plannen van je reis",
 
 // DUTCH
 'home.about.title': "Hi, ik ben Mayra!",
-'home.about.p1': "Van jongs af aan leg ik bijzondere momenten vast. Of het nu een verrassende hotspot is, een unieke activiteit of een merk dat nét even anders durft: ik ontdek graag het verhaal erachter en vertaal het naar content die inspireert en mensen samenbrengt.",
-'home.about.p2': "Na ruim 2,5 jaar in Australië neem ik mijn avontuurlijke blik mee in alles wat ik maak.",
+'home.about.p1': "Al ruim vijf jaar leg ik bijzondere momenten vast in de vorm van short-form videocontent. Of het nu gaat om een verrassende hotspot, een unieke activiteit of een merk dat nét even anders durft: ik ontdek graag het verhaal erachter en vertaal dit naar creatieve content die inspireert, verbindt en mensen in beweging brengt.",
+'home.about.p2': "Na ruim 2,5 jaar leven in Australië neem ik mijn avontuurlijke blik mee in alles wat ik maak.",
 'home.about.cta': "Leer mij beter kennen",
 
 // Nieuw-Zeeland ///////////////////////////////////////////////////////////////

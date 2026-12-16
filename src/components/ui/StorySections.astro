@@ -5,7 +5,7 @@
 // Mobiel: per hoofdstuk eerst de foto, dan de tekst.
 // Teksten en foto's aanpassen: src/data/story.ts
 import { ui, defaultLang } from '../../i18n/ui';
-import { chapters } from '../../data/story';
+import { chapters, ending } from '../../data/story';
 
 const lang = (Astro.currentLocale || defaultLang) as 'nl' | 'en';
 
@@ -24,6 +24,7 @@ const items = chapters.map((c, i) => ({
   title: c.title[lang],
   paragraphs: c.paragraphs[lang],
 }));
+const end = { image: ending.image, location: ending.location[lang], question: ending.question[lang] };
 
 // **woorden** in de teksten worden dikgedrukt
 function withBold(text: string) {
@@ -61,6 +62,15 @@ function withBold(text: string) {
                 class:list={['absolute inset-0 h-full w-full object-cover transition duration-700', i === 0 ? 'scale-100 opacity-100' : 'scale-105 opacity-0']}
               />
             ))}
+            <!-- foto bij "Laten we kennismaken": verschijnt als je bij de knop onder het verhaal bent -->
+            <img
+              src={end.image}
+              alt=""
+              data-story-image={items.length}
+              data-location={end.location}
+              loading="lazy"
+              class="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition duration-700"
+            />
             <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
 
             <!-- Voortgang links, locatie van de huidige foto rechts (wisselt mee met het hoofdstuk) -->
@@ -119,16 +129,27 @@ function withBold(text: string) {
         ))}
       </ol>
 
-        <!-- Eindbestemming: hier landt het vliegtuigje -->
-        <div class="relative mt-14 lg:mt-20">
+        <!-- Eindbestemming: hier landt het vliegtuigje. Mobiel: eerst de foto, dan de knop.
+             Desktop: de meeschuivende foto wisselt naar deze foto (data-story-chapter = laatste foto) -->
+        <div data-story-chapter={items.length} class="mt-14 lg:mt-20">
+          <div class="relative mb-8 overflow-hidden rounded-[2rem] lg:hidden">
+            <img src={end.image} alt="" loading="lazy" class="aspect-[4/5] w-full object-cover" />
+            <span class="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-black/35 px-3 py-1.5 text-white/90 backdrop-blur-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span class="text-[10px] uppercase tracking-wide">{end.location}</span>
+            </span>
+          </div>
+        <div class="relative">
           <span class="absolute -left-7 top-[1.1rem] h-px w-5 bg-[#1CABB0]/40 md:-left-10 md:top-[1.25rem] md:w-8" aria-hidden="true"></span>
           <span data-story-end class="absolute -left-7 top-[1.1rem] z-[5] flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#1CABB0] bg-[#FFFDFA] text-[#1CABB0] md:-left-10 md:top-[1.25rem] md:h-10 md:w-10" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           </span>
+          <p class="mb-4 pt-1.5 text-base font-semibold leading-snug text-gray-900 md:text-lg">{end.question}</p>
           <a href={`/${lang}/contact`} class="inline-flex items-center gap-2 rounded-full bg-[#1CABB0] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#0F7C82]">
             {t('about.story.cta')}
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </a>
+        </div>
         </div>
       </div>
     </div>
@@ -207,7 +228,18 @@ function withBold(text: string) {
         endY = r.top + r.height / 2 - box.top;
       }
       if (line) line.style.height = `${endY}px`;
-      const y = Math.min(endY, Math.max(0, window.innerHeight * 0.5 - box.top));
+      // Vertrek: de route komt halverwege het scherm. Landing: precies als je onderaan het verhaal bent
+      // (of onderaan de pagina, als die eerder ophoudt), zodat het vliegtuigje niet al eerder stilstaat
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      const start = box.top + scrollY - vh * 0.5;
+      const sectionBottom = root.getBoundingClientRect().bottom + scrollY;
+      const maxScroll = document.documentElement.scrollHeight - vh;
+      const finish = Math.min(maxScroll, sectionBottom - vh);
+      const progress = finish > start
+        ? Math.min(1, Math.max(0, (scrollY - start) / (finish - start)))
+        : scrollY >= start ? 1 : 0;
+      const y = endY * progress;
       endPin?.toggleAttribute('data-reached', y >= endY - 1);
       plane!.style.transform = `translateY(${y}px)`;
       trail!.style.height = `${y}px`;

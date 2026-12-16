@@ -12,19 +12,17 @@ import OceaniaHighlight from '../../components/ui/OceaniaHighlight.astro';
 import { ui } from '../../i18n/ui';
 import ServiceCards from '../../components/ui/ServiceCards.astro';
 import Portfolio from '../../components/ui/Portfolio.astro';
-import MobileFirst from '../../components/ui/MobileFirst.astro';
 
 ---
 
 <BaseLayout title="Home | MAY WAYS travels">
   
 
-  <!-- Volgorde: hero → wat (services) → hoe (short-form video) → wie (over mij) → bewijs (portfolio) → reisinspiratie -->
+  <!-- Volgorde: hero → wat (services) → short-form content (projecten) → wie (over mij) → reisinspiratie -->
   <Hero />
   <ServiceCards />
-  <MobileFirst showCta />
-  <AboutMeHome />
   <Portfolio variant="home" />
+  <AboutMeHome />
   <OceaniaHighlight />
 
 

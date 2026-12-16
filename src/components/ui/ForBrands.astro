@@ -193,7 +193,12 @@ const socials = [
                     {service.offer.map((item) => (
                       <li class="flex items-start gap-3 text-gray-700">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1CABB0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mt-1 flex-shrink-0" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-                        <span>{item}</span>
+                        <!-- "Kopje: uitleg" → het kopje vóór de dubbele punt dikgedrukt -->
+                        {item.includes(': ') ? (
+                          <span><b class="font-semibold text-gray-900">{item.slice(0, item.indexOf(': ') + 1)}</b>{item.slice(item.indexOf(': ') + 1)}</span>
+                        ) : (
+                          <span>{item}</span>
+                        )}
                       </li>
                     ))}
                   </ul>

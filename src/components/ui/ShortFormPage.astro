@@ -96,10 +96,12 @@ const content = {
   <!-- compact: weinig ruimte boven/onder; tekst staat bovenaan naast de telefoon (niet verticaal gecentreerd) -->
   <section class="overflow-hidden bg-[#F4FBFB] px-6 pb-16 pt-32 md:pb-24 md:pt-40">
     <!-- telefoon en tekst samen als één groep in het midden van de pagina, verticaal op dezelfde middenlijn -->
-    <div class="mx-auto grid max-w-5xl items-center justify-center gap-8 md:grid-cols-[auto_minmax(0,36rem)] md:gap-16">
+    <!-- Mobiel: titel + alinea's → telefoon → "Zo maakt short-form video content het verschil".
+         Pc: telefoon links (over beide rijen, verticaal in het midden), rechts de tekst met daaronder het verschil-blok -->
+    <div class="mx-auto grid max-w-5xl justify-center gap-10 md:grid-cols-[auto_minmax(0,36rem)] md:gap-x-16 md:gap-y-0">
 
       <!-- Telefoon met een zachte turquoise vlek erachter -->
-      <div class="relative mx-auto">
+      <div class="relative order-2 mx-auto md:order-none md:col-start-1 md:row-span-2 md:row-start-1 md:self-center">
         <div class="absolute left-1/2 top-1/2 -z-0 h-[115%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4ED2CE]/25 blur-2xl" aria-hidden="true"></div>
         <div class="relative">
           <PhoneVideo icons src="/videos/portfolio/aj-hackett.mp4" poster="/images/portfolio/aj-hackett.jpg" label={content.videoLabel} />
@@ -107,7 +109,7 @@ const content = {
       </div>
 
       <!-- ook op mobiel links: titel recht boven "In een wereld waarin…" -->
-      <div class="text-left">
+      <div class="order-1 text-left md:order-none md:col-start-2 md:row-start-1 md:self-end">
         <h1 class="mx-auto max-w-xl text-4xl md:mx-0 font-normal leading-[1.05] tracking-tight text-black md:text-[3.375rem]">
           <span class="block">{content.whatTitle}</span>
           <b class="block font-semibold">{content.whatTitleBold}</b>
@@ -117,9 +119,10 @@ const content = {
         <div class="mx-auto mt-6 max-w-xl space-y-5 text-left text-base leading-relaxed text-gray-600 md:mx-0 md:text-lg">
           {content.whatParagraphs.map((p) => <p set:html={withBold(p)} />)}
         </div>
+      </div>
 
-        <!-- 2. ZO MAAKT SHORT-FORM HET VERSCHIL: direct onder de alinea's, met een dunne lijn erboven -->
-        <div class="mt-14 border-t border-black/10 pt-10 text-left">
+        <!-- 2. ZO MAAKT SHORT-FORM HET VERSCHIL: mobiel onder de telefoon; pc direct onder de alinea's, met een dunne lijn erboven -->
+        <div class="order-3 border-t border-black/10 pt-10 text-left md:order-none md:col-start-2 md:row-start-2 md:mt-14 md:self-start">
           <h2 class="text-center text-3xl font-normal leading-[1.05] tracking-tight text-black md:text-left md:text-4xl">
             <!-- mobiel: "het verschil" direct achter "content"; pc: op een eigen regel -->
             <span class="md:block">{content.powerTitle}</span>{' '}<b class="font-semibold md:block">{content.powerTitleBold}</b>
@@ -140,8 +143,6 @@ const content = {
             ))}
           </ol>
         </div>
-
-      </div>
 
     </div>
   </section>

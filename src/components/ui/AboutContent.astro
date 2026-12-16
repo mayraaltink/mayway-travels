@@ -51,8 +51,9 @@ function t(key: keyof typeof ui[typeof defaultLang]) {
       <div class="max-w-md text-white">
 
         <!-- FIXED INTRO -->
-        <h1 class="font-libre text-3xl sm:text-4xl md:text-5xl italic mb-4">
-          {lang === 'en' ? 'Hi, I’m Mayra' : 'Hi, ik ben Mayra'}
+        <!-- zelfde stijl als "Hi, ik ben Mayra!" op de homepagina -->
+        <h1 class="mb-6 text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">
+          {lang === 'en' ? 'Hi, I’m Mayra!' : 'Hi, ik ben Mayra!'}
         </h1>
 
       <div class="mb-4 text-white/90 leading-relaxed space-y-4 md:mb-12">

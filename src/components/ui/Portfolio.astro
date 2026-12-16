@@ -52,16 +52,19 @@ const featuredCols = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-col
 <section id={isHome ? 'projects' : 'portfolio'} class="scroll-mt-20 bg-[#0F7C82] py-16 text-white md:py-28">
   <div data-carousel class:list={['mx-auto px-6', isHome ? 'max-w-5xl' : 'max-w-6xl']}>
 
-    <!-- Kop. Homepagina: "De kracht van short-form content" met de uitleg (was eerst een los blok met een telefoon) -->
+    <!-- Kop. Homepagina: "De kracht van short-form content" met de uitleg (was eerst een los blok met een telefoon).
+         Mobiel: titel in het midden (even groot als "Samen brengen we jouw merk tot leven."),
+         tekst links uitgelijnd met dezelfde zijmarge als de tekst bij "Hi, ik ben Mayra!" -->
+
     {isHome ? (
-      <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-end md:gap-16">
+      <div class="grid gap-6 text-center md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-end md:gap-16 md:text-left">
         <div>
-          <h2 class="text-4xl font-normal leading-[1.05] tracking-tight md:text-5xl">
+          <h2 class="px-2 text-4xl font-normal md:px-0 leading-[1.05] tracking-tight md:text-5xl">
             <span class="block">{t('portfolio.home.title')}</span>
             <b class="block font-semibold">{t('portfolio.home.titleBold')}</b>
           </h2>
         </div>
-        <p class="text-[15px] leading-relaxed text-white/85 md:text-base">{t('portfolio.home.intro')}</p>
+        <p class="px-3 text-left text-[15px] leading-relaxed text-white/85 md:px-0 md:text-base">{t('portfolio.home.intro')}</p>
       </div>
     ) : (
       <div>

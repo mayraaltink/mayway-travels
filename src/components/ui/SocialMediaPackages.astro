@@ -26,11 +26,11 @@ const messages = { sending: t('pkg.form.sending'), error: t('pkg.form.error') };
 <BaseLayout title={t('pkg.title')}>
   <div class="bg-[#FFFDFA]">
 
-    <!-- Het pakket: één turquoise kaart in het midden. Geen losse kop erboven: de titel van de kaart is de kop van de pagina -->
+    <!-- Het pakket: één turquoise kaart in het midden. Geen losse kop erboven: de titel van de kaart is de kop van de pagina.
+         Titel en zin in het midden; de lijst staat als blok in het midden met de vinkjes netjes onder elkaar,
+         en de knop staat links onder de vinkjes -->
     <section class="px-4 pb-20 pt-28 md:px-6 md:pb-28 md:pt-36">
       <div class="mx-auto max-w-4xl">
-        <!-- titel en zin in het midden; de lijst staat als blok in het midden met de vinkjes netjes onder elkaar,
-             en de knop staat links onder de vinkjes -->
         {items.map((p) => (
           <article class="rounded-[2rem] bg-[#0F7C82] p-7 text-center text-white shadow-[0_30px_60px_rgba(15,124,130,0.3)] md:rounded-[2.5rem] md:p-12">
             <h1 class="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{p.name}</h1>

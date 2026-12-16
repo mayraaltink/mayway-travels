@@ -112,15 +112,16 @@ const content = {
           <b class="block font-semibold">{content.whatTitleBold}</b>
         </h1>
         <!-- zelfde lettergrootte als de alinea's onder "Stap uit je comfortzone" (community): mobiel 16px, pc 18px -->
-        <div class="mx-auto mt-6 max-w-xl space-y-5 text-base leading-relaxed text-gray-600 md:mx-0 md:text-lg">
+        <!-- ook op mobiel links uitgelijnd (de titel erboven blijft op mobiel in het midden) -->
+        <div class="mx-auto mt-6 max-w-xl space-y-5 text-left text-base leading-relaxed text-gray-600 md:mx-0 md:text-lg">
           {content.whatParagraphs.map((p) => <p set:html={withBold(p)} />)}
         </div>
 
         <!-- 2. ZO MAAKT SHORT-FORM HET VERSCHIL: direct onder de alinea's, met een dunne lijn erboven -->
         <div class="mt-14 border-t border-black/10 pt-10 text-left">
           <h2 class="text-center text-3xl font-normal leading-[1.05] tracking-tight text-black md:text-left md:text-4xl">
-            <span class="block">{content.powerTitle}</span>
-            <b class="block font-semibold">{content.powerTitleBold}</b>
+            <!-- mobiel: "het verschil" direct achter "content"; pc: op een eigen regel -->
+            <span class="md:block">{content.powerTitle}</span>{' '}<b class="font-semibold md:block">{content.powerTitleBold}</b>
           </h2>
           <!-- vier redenen met een icoon: mobiel onder elkaar, vanaf tablet twee aan twee -->
           <ol class="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-x-8">

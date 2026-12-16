@@ -1410,7 +1410,7 @@ Met MAY WAYS wil ik je inspireren om nieuwsgierig te blijven, je grenzen te verl
     'community.titlePart1': 'Wat wordt jouw',
     'community.titleHighlight': 'volgende avontuur?',
 'community.title': 'Community',
-'community.hero.headline': 'Reis mee en beleef het zelf',
+'community.hero.headline': 'Reis mee en ervaar het zelf',
 'community.hero.line': 'Samen beleven we momenten die bijblijven.',
 'community.hero.location': 'Kakadu · Australië',
 'moments.title': 'MAY Moments',

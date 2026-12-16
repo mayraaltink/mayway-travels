@@ -50,20 +50,24 @@ const socials = [
     <!-- Zelfde hoogte als de hero op Community -->
     <section class="relative flex min-h-[640px] h-[100svh] items-center justify-center overflow-hidden rounded-b-[48px] md:rounded-b-[80px]">
 
-      <!-- Mobiel: uitsnede zo dat de persoon links van de knoppen staat. Desktop: iets lager, van top tot teen in beeld -->
-      <img
-        src="/images/australia/opera.jpg"
-        alt="Sydney"
-        class="absolute inset-0 z-0 h-full w-full object-cover object-[50%_center] md:object-[center_70%]"
-      />
-      <!-- Donkere laag, sterker rechts achter de tekst en bovenin voor het menu -->
+      <!-- Foto: suppers op turquoise water, Margaret River (was eerst de header van de homepagina; die heeft nu het Opera House).
+           Op mobiel een staande versie (header-6-mobile.jpg, 1200×1600), zodat er minder van wordt afgesneden -->
+      <picture>
+        <source media="(max-width: 767px)" srcset="/images/hero/header-6-mobile.jpg" />
+        <img
+          src="/images/hero/header-6.jpg"
+          alt="Luchtfoto van twee suppers op helder turquoise water met een rog eronder, Margaret River"
+          class="absolute inset-0 z-0 h-full w-full object-cover object-center"
+        />
+      </picture>
+      <!-- Donkere laag, sterker links achter de tekst en bovenin voor het menu -->
       <div class="absolute inset-0 z-10 bg-black/20"></div>
-      <div class="absolute inset-0 z-10 bg-gradient-to-l from-black/45 via-black/15 to-transparent"></div>
+      <div class="absolute inset-0 z-10 bg-gradient-to-r from-black/45 via-black/15 to-transparent"></div>
       <div class="absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-black/30 to-transparent"></div>
 
-      <!-- Zelfde opbouw als de homepagina, maar op desktop rechts (links staat de persoon op de foto) -->
-      <div class="relative z-20 mx-auto w-full max-w-7xl px-6 text-center text-white md:pl-12 md:pr-4 md:text-left lg:pr-0">
-       <div class="mx-auto max-w-2xl md:ml-auto md:mr-0 md:max-w-xl">
+      <!-- Op desktop links uitgelijnd (de suppers staan in het midden van de foto); mobiel gecentreerd -->
+      <div class="relative z-20 mx-auto w-full max-w-7xl px-6 text-center text-white md:px-12 md:text-left">
+       <div class="mx-auto max-w-2xl md:mx-0">
 
         <p class="font-neucha mb-4 flex items-center justify-center gap-3 text-xl leading-none text-[#8EE3DF] md:justify-start md:text-2xl">
           <span class="hidden h-px w-10 bg-[#8EE3DF] md:block" aria-hidden="true"></span>
@@ -115,14 +119,16 @@ const socials = [
       </div>
 
       <!-- Locatie -->
-      <a href="https://www.google.com/maps/search/?api=1&query=Sydney+Opera+House,+Sydney,+Australia" target="_blank" rel="noopener noreferrer" title="Google Maps" class="absolute bottom-10 right-10 z-20 flex items-center gap-2 rounded-full bg-black/35 px-4 py-2 backdrop-blur-sm transition hover:bg-black/55">
+      <a href="https://www.google.com/maps/search/?api=1&query=Margaret+River,+Western+Australia" target="_blank" rel="noopener noreferrer" title="Google Maps" class="absolute bottom-10 right-10 z-20 flex items-center gap-2 rounded-full bg-black/35 px-4 py-2 backdrop-blur-sm transition hover:bg-black/55">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
         <span class="text-[10px] uppercase tracking-wide md:text-sm text-white/90">{t('forBrands.hero.location')}</span>
       </a>
     </section>
 
 
-    <!-- SERVICES -->
+    <!-- Volgorde: hero → wat ik doe (services) → samenwerken → bewijs. Short-form-uitleg staat op /short-form-video -->
+
+    <!-- SERVICES: direct na de hero -->
     <section id="services" class="scroll-mt-20 pb-12 pt-12 md:pb-20 md:pt-20">
       <div class="mx-auto max-w-6xl px-6">
 
@@ -194,19 +200,19 @@ const socials = [
                 )}
 
                   <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <!-- Social media management (02) → pakketten-pagina, de rest → contact -->
+                    <!-- Turquoise knop: naar de eigen pagina/het eigen blok van de service.
+                         Social media beheer → pakket, Short-form video → short-form-pagina, Creator partnerships → socials-blok -->
                     <a
-                      href={service.num === 2 ? `/${lang}/social-media` : `/${lang}/contact`}
+                      href={service.num === 2 ? `/${lang}/social-media` : service.num === 1 ? `/${lang}/short-form-video` : '#creator'}
                       class="inline-flex items-center gap-2 rounded-full bg-[#1CABB0] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#0F7C82]"
                     >
-                      {service.num === 2 ? t('forBrands.services.packages') : t('forBrands.services.cta')}
+                      {service.num === 2 ? t('forBrands.services.packages') : service.num === 1 ? t('forBrands.services.1.more') : t('forBrands.services.3.more')}
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                     </a>
-                    {service.num === 3 && (
-                      <a href="#creator" class="text-sm font-semibold text-[#1CABB0] underline-offset-4 hover:underline">
-                        {t('forBrands.services.3.more')}
-                      </a>
-                    )}
+                    <!-- Daarachter bij elke service: link naar contact -->
+                    <a href={`/${lang}/contact`} class="text-sm font-semibold text-[#1CABB0] underline-offset-4 hover:underline">
+                      {t('forBrands.services.cta')}
+                    </a>
                   </div>
               </article>
           ))}

@@ -91,6 +91,18 @@ export const pageSeo: Record<string, Record<Lang, Seo>> = {
         'Looking for a content creator or creative partner for your socials? Get in touch for on-location videos, creative concepts and social media management.',
     },
   },
+  '/short-form-video': {
+    nl: {
+      title: 'Short-form video voor merken | MAY WAYS',
+      description:
+        "Korte, krachtige video's voor Instagram Reels, TikTok en YouTube Shorts. Wat short-form video is, waarom het werkt en hoe MAY WAYS het voor jouw merk maakt.",
+    },
+    en: {
+      title: 'Short-form video for brands | MAY WAYS',
+      description:
+        'Short, powerful videos for Instagram Reels, TikTok and YouTube Shorts. What short-form video is, why it works and how MAY WAYS creates it for your brand.',
+    },
+  },
   '/privacy': {
     nl: {
       title: 'Privacy-instellingen & cookies | MAY WAYS',

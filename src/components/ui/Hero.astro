@@ -1,8 +1,7 @@
 ---
 // src/components/ui/Hero.astro
 // Homepagina-header: foto over de volle breedte met een donker verloop, tekst links, twee knoppen.
-// Foto: /public/images/hero/header-6.jpg (webversie van src/assets/header 6.JPG, staand, 1920px breed).
-// De suppers staan in het midden van de foto, dus de uitsnede is gecentreerd.
+// Foto: /public/images/australia/opera.jpg (Sydney Opera House); de supfoto (header-6) staat nu op For Brands.
 import { ui, defaultLang } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale || defaultLang) as keyof typeof ui;
@@ -10,32 +9,52 @@ const lang = (Astro.currentLocale || defaultLang) as keyof typeof ui;
 function t(key: keyof typeof ui[typeof defaultLang]) {
   return ui[lang][key];
 }
+
+// Woorden in de ondertitel die je kunt aanklikken voor een korte uitleg (mobile-first: zelfde uitleg als op For Brands)
+const terms = [
+  { id: 'short-form', term: t('hero.shortForm.term'), definition: t('hero.shortForm.definition') },
+  { id: 'mobile-first', term: t('forBrands.hero.mobileFirst.term'), definition: t('forBrands.hero.mobileFirst.definition') },
+];
+type Part = { text: string; term?: (typeof terms)[number] };
+// ondertitel opknippen in stukjes tekst en aanklikbare woorden
+let parts: Part[] = [{ text: t('hero.subtitle') }];
+for (const term of terms) {
+  if (!term.term) continue;
+  parts = parts.flatMap((p) => {
+    if (p.term) return [p];
+    return p.text.split(term.term).flatMap((piece, i) => (i === 0 ? [{ text: piece }] : [{ text: term.term, term }, { text: piece }]));
+  });
+}
+const usedTerms = terms.filter((term) => parts.some((p) => p.term === term));
 ---
 
 <!-- Zelfde hoogte als de hero op community (schermhoog, minimaal 640px) -->
 <section class="hero relative flex h-[100svh] min-h-[640px] overflow-hidden rounded-b-[60px] bg-[#0F7C82] md:rounded-b-[80px]">
 
-  <!-- Foto: op mobiel een staande versie (header-6-mobile.jpg, 1200×1600), zodat er minder van wordt afgesneden -->
+  <!-- Foto: Sydney Opera House (was eerst de header van For Brands; die heeft nu de supfoto).
+       Mobiel: staande foto van dezelfde dag (about/sydney-opera.jpg), zodat je veel meer van het gebouw ziet.
+       Desktop: liggende foto, uitsnede op 55%: tussenweg tussen de daken van het Opera House en jou van top tot teen -->
   <picture>
-    <source media="(max-width: 767px)" srcset="/images/hero/header-6-mobile.jpg" />
+    <source media="(max-width: 767px)" srcset="/images/about/sydney-opera.jpg" />
     <img
-      src="/images/hero/header-6.jpg"
-      alt="Luchtfoto van twee suppers op helder turquoise water met een rog eronder, Margaret River"
-      class="hero-photo absolute inset-0 h-full w-full object-cover object-center"
+      src="/images/australia/opera.jpg"
+      alt="Sydney Opera House"
+      class="hero-photo absolute inset-0 h-full w-full object-cover object-center md:object-[center_55%]"
       loading="eager"
       fetchpriority="high"
     />
   </picture>
 
-  <!-- Donkere laag: lichte basis, sterker aan de linkerkant achter de tekst en bovenin voor het menu -->
+  <!-- Donkere laag: lichte basis, sterker aan de rechterkant achter de tekst en bovenin voor het menu -->
   <div class="absolute inset-0 bg-black/10"></div>
-  <div class="absolute inset-0 bg-gradient-to-r from-black/30 via-black/10 to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-l from-black/40 via-black/10 to-transparent"></div>
   <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/25 to-transparent"></div>
 
   <!-- Inhoud -->
-  <!-- Op mobiel gecentreerd; titel op dezelfde hoogte als de hero-titel op For Brands (nagemeten op 430×932). Vanaf tablet links uitgelijnd -->
-  <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 pb-20 pt-[6.5rem] text-center md:px-12 md:pb-24 md:pt-32 md:text-left">
-    <div class="hero-content mx-auto max-w-2xl md:mx-0">
+  <!-- Op mobiel gecentreerd; titel op dezelfde hoogte als de hero-titel op For Brands (nagemeten op 430×932).
+       Vanaf tablet: tekstblok rechts, net als op For Brands (links staat de persoon op de foto) -->
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-center px-6 pb-20 pt-[6.5rem] text-center md:pb-24 md:pl-12 md:pr-4 md:pt-32 md:text-left lg:pr-0">
+    <div class="hero-content mx-auto max-w-2xl md:ml-auto md:mr-0 md:max-w-xl">
       <!-- handgeschreven accent boven de titel (alleen vanaf tablet; op mobiel weggelaten) -->
       <p class="font-neucha mb-5 hidden items-center md:flex justify-center gap-3 text-xl leading-none text-[#8EE3DF] md:justify-start md:text-2xl">
         <span class="hidden h-px w-10 bg-[#8EE3DF] md:block" aria-hidden="true"></span>
@@ -46,8 +65,26 @@ function t(key: keyof typeof ui[typeof defaultLang]) {
         {t('hero.title1')}
       </h1>
       <!-- ondertitel onder de grote titel: smal gehouden zodat hij in twee ongeveer even lange regels breekt -->
-      <p class="hero-shadow mx-auto mt-5 max-w-[22rem] whitespace-pre-line text-base font-normal leading-relaxed text-white/90 [text-wrap:balance] md:mx-0 md:mt-6 md:max-w-[30rem] md:text-lg">
-        {t('hero.subtitle')}
+      <!-- klik op "short-form" of "mobile-first" → korte uitleg verschijnt onder de ondertitel -->
+      <p class="hero-shadow relative mx-auto mt-5 max-w-[22rem] whitespace-pre-line text-base font-normal leading-relaxed text-white/90 [text-wrap:balance] md:mx-0 md:mt-6 md:max-w-[30rem] md:text-lg">
+        {parts.map((p) => p.term ? (
+          <button
+            type="button"
+            data-term={p.term.id}
+            aria-expanded="false"
+            aria-controls={`term-${p.term.id}`}
+            class="cursor-help text-[#C4F1EE] transition hover:text-white"
+          >{p.text}</button>
+        ) : p.text)}
+        {usedTerms.map((term) => (
+          <span
+            id={`term-${term.id}`}
+            data-term-definition
+            role="tooltip"
+            hidden
+            class="absolute inset-x-0 top-full z-20 mt-3 rounded-2xl bg-white/95 px-5 py-4 text-left text-sm leading-relaxed text-[#0F7C82] shadow-lg [text-shadow:none] backdrop-blur-sm"
+          >{term.definition}</span>
+        ))}
       </p>
 
       <!-- Beide knoppen even breed (vaste 13rem), zodat "Bekijk bestemmingen" niet groter is dan "Ontdek meer" -->
@@ -72,7 +109,7 @@ function t(key: keyof typeof ui[typeof defaultLang]) {
 
   <!-- Locatie van de foto -->
   <a
-    href="https://www.google.com/maps/search/?api=1&query=Margaret+River,+Western+Australia"
+    href="https://www.google.com/maps/search/?api=1&query=Sydney+Opera+House,+Sydney,+Australia"
     target="_blank"
     rel="noopener noreferrer"
     class="absolute bottom-10 right-10 z-10 flex items-center gap-2 rounded-full bg-black/20 px-4 py-2 text-white/90 backdrop-blur-sm transition hover:bg-black/40"
@@ -88,6 +125,34 @@ function t(key: keyof typeof ui[typeof defaultLang]) {
   <span id="ontdek" class="absolute bottom-0" aria-hidden="true"></span>
 </section>
 
+<script>
+  // uitleg van de aanklikbare woorden openen/sluiten; er staat er altijd maar één open.
+  // Klik ernaast of Escape sluit hem weer.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-term]');
+  const definitions = document.querySelectorAll<HTMLElement>('[data-term-definition]');
+  const closeAll = () => {
+    definitions.forEach((d) => (d.hidden = true));
+    buttons.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  };
+  buttons.forEach((button) => {
+    const definition = document.getElementById(`term-${button.dataset.term}`);
+    if (!definition) return;
+    button.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = definition.hidden === true;
+      closeAll();
+      definition.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (![...definitions].some((d) => d.contains(e.target as Node))) closeAll();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+  });
+</script>
+
 <style>
   /* foto beweegt als een drone-shot (langzaam stijgen, draaien en zweven), tekst komt omhoog */
   :global(html) {
@@ -96,30 +161,18 @@ function t(key: keyof typeof ui[typeof defaultLang]) {
   .hero-shadow {
     text-shadow: 0 2px 18px rgba(4, 40, 42, 0.35);
   }
+  /* foto staat stil en volledig uitgezoomd (geen inzoomende beweging meer), zodat je zoveel mogelijk ziet */
   .hero-photo {
-    transform-origin: 50% 50%;
-    will-change: transform;
-    animation: hero-drone 40s ease-in-out infinite alternate both;
+    transform: none;
   }
   .hero-content {
     animation: hero-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
-  }
-  /* schaal blijft minimaal 1.05 zodat de randen bij draaien en verschuiven nooit zichtbaar worden */
-  @keyframes hero-drone {
-    0%   { transform: scale(1.12) rotate(-1deg) translate(0.5%, 0.5%); }
-    50%  { transform: scale(1.08) rotate(0deg) translate(0, -0.25%); }
-    100% { transform: scale(1.05) rotate(1deg) translate(-0.5%, -0.5%); }
   }
   @keyframes hero-up {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: none; }
   }
-  /* op mobiel staat de foto stil */
-  @media (max-width: 767px) {
-    .hero-photo { animation: none; transform: none; will-change: auto; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .hero-photo,
     .hero-content { animation: none; }
   }
 </style>

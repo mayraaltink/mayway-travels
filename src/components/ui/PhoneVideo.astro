@@ -1,0 +1,41 @@
+---
+// src/components/ui/PhoneVideo.astro
+// Telefoon (licht schuin) waarin een eigen video speelt, 9:16. Gebruikt op de homepagina (MobileFirst)
+// en op de pagina Short-form video. De video laadt pas als hij in beeld komt en pauzeert buiten beeld.
+// small: iets kleinere telefoon (pagina Short-form video)
+type Props = { src: string; poster: string; label: string; small?: boolean };
+const { src, poster, label, small = false } = Astro.props;
+---
+
+<div class:list={['relative rotate-[-3deg] rounded-[2.75rem] bg-gray-950 p-2.5 shadow-[0_30px_60px_rgba(15,124,130,0.3)]', small ? 'w-[12.5rem] md:w-[14rem]' : 'w-[15rem] md:w-[17rem]']}>
+  <!-- camera-eiland bovenin -->
+  <span class="absolute left-1/2 top-4 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-gray-950" aria-hidden="true"></span>
+  <div class="relative aspect-[9/19.5] overflow-hidden rounded-[2.25rem] bg-[#0F7C82]">
+    <video
+      data-phone-video
+      data-src={src}
+      poster={poster}
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-label={label}
+      class="absolute inset-0 h-full w-full object-cover"
+    ></video>
+  </div>
+</div>
+
+<script>
+  // Video pas laden en afspelen als hij in beeld komt (scheelt data bij het openen van de pagina);
+  // buiten beeld weer pauzeren
+  document.querySelectorAll<HTMLVideoElement>('[data-phone-video]').forEach((video) => {
+    const start = () => {
+      if (!video.src && video.dataset.src) video.src = video.dataset.src;
+      video.play().catch(() => {});
+    };
+    if (!('IntersectionObserver' in window)) return start();
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? start() : video.pause()));
+    }, { threshold: 0.25 }).observe(video);
+  });
+</script>

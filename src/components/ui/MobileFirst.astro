@@ -1,0 +1,92 @@
+---
+// src/components/ui/MobileFirst.astro
+// "Opvallen met short-form video" op de homepagina: teaser van de pagina Short-form video.
+// Links een telefoon waarin een eigen video speelt (bungyjump, aj-hackett.mp4), rechts de uitleg, drie pijlers
+// en de knop "Ontdek short-form content" naar /short-form-video.
+import { defaultLang } from '../../i18n/ui';
+import PhoneVideo from './PhoneVideo.astro';
+
+const lang = (Astro.currentLocale || defaultLang) as 'nl' | 'en';
+
+// showCta: knop "Ontdek short-form content" onder de drie redenen → de pagina /short-form-video
+const { showCta = false } = Astro.props as { showCta?: boolean };
+
+const content = {
+  nl: {
+    title: 'Opvallen met',
+    titleBold: 'short-form video',
+    intro: 'MAY WAYS maakt korte en krachtige video content voor social media, gemaakt om de aandacht te pakken en vast te houden.',
+    pillars: [
+      { title: 'De duim stoppen', text: 'Elke video opent met een hook: een beeld, een beweging of een vraag die meteen nieuwsgierig maakt.' },
+      { title: 'Een verhaal in seconden', text: 'Geen losse shots, maar een mini-verhaallijn die mensen laat voelen hoe het is om er te zijn.' },
+      { title: 'Beeld blijft hangen', text: "Mensen onthouden wat ze zien. Korte video's vergroten je bereik, simpel en snel." },
+    ],
+    cta: 'Ontdek short-form content',
+    videoLabel: 'Voorbeeld van short-form content: bungyjump bij AJ Hackett',
+  },
+  en: {
+    title: 'Stand out with',
+    titleBold: 'short-form video',
+    intro: 'MAY WAYS creates short, powerful video content for social media, made to grab attention and hold it.',
+    pillars: [
+      { title: 'Stopping the thumb', text: 'Every video opens with a hook: an image, a movement or a question that sparks curiosity right away.' },
+      { title: 'A story in seconds', text: 'Not just loose shots, but a mini storyline that makes people feel what it’s like to be there.' },
+      { title: 'Visuals stick', text: 'People remember what they see. Short videos grow your reach, simply and quickly.' },
+    ],
+    cta: 'Discover short-form content',
+    videoLabel: 'Example of short-form content: bungy jump with AJ Hackett',
+  },
+}[lang];
+---
+
+<!-- Licht turquoise, zelfde kleur als de services erboven: samen één geheel.
+     Met knop: meer ruimte onderaan vóór "Hi, ik ben Mayra!" -->
+<section class:list={['bg-[#F4FBFB] pt-16 md:pt-28', showCta ? 'pb-16 md:pb-24' : 'pb-8 md:pb-10']}>
+  <div class="mx-auto max-w-6xl px-6">
+    <!-- Mobiel: kop → telefoon → pijlers onder elkaar → knop.
+         Desktop: telefoon links; rechts de kop met alinea, daaronder de drie pijlers naast elkaar en de knop -->
+    <div class="grid gap-10 md:grid-cols-[auto_1fr] md:items-center md:gap-x-16 md:gap-y-10">
+
+      <div class="text-center md:col-start-2 md:row-start-1 md:self-end md:text-left">
+        <!-- kop in twee regels: normaal, daaronder dikgedrukt -->
+        <h2 class="text-4xl font-normal leading-[1.05] tracking-tight text-black md:text-5xl">
+          <span class="block">{content.title}</span>
+          <b class="block font-semibold">{content.titleBold}</b>
+        </h2>
+        <p class="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-gray-600 md:mx-0 md:text-base">{content.intro}</p>
+      </div>
+
+      <div class="mx-auto md:col-start-1 md:row-span-2 md:row-start-1">
+        <PhoneVideo src="/videos/portfolio/aj-hackett.mp4" poster="/images/portfolio/aj-hackett.jpg" label={content.videoLabel} />
+      </div>
+
+      <!-- Drie pijlers onder de alinea: mobiel onder elkaar, desktop strak naast elkaar -->
+      <div class="md:col-start-2 md:row-start-2 md:self-start">
+        <!-- dunne lijn tussen de redenen: mobiel horizontaal, desktop verticaal -->
+        <ol class="divide-y divide-black/10 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+          {content.pillars.map((p, i) => (
+            <li class="flex gap-3 py-4 first:pt-0 last:pb-0 md:flex-col md:gap-3 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1CABB0] text-[10px] font-bold text-white" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="text-[15px] font-semibold leading-snug text-gray-900">{p.title}</h3>
+                <p class="mt-0.5 text-[13px] leading-relaxed text-gray-600">{p.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {showCta && (
+          <div class="mt-10 text-center md:mt-8 md:text-left">
+            <a
+              href={`/${lang}/short-form-video`}
+              class="inline-flex min-w-[13rem] items-center justify-center gap-2 rounded-full bg-[#1CABB0] px-8 py-3 text-sm font-semibold text-white transition hover:bg-[#0F7C82]"
+            >
+              {content.cta}
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </div>
+        )}
+      </div>
+
+    </div>
+  </div>
+</section>

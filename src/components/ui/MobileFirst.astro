@@ -13,26 +13,16 @@ const { showCta = false } = Astro.props as { showCta?: boolean };
 
 const content = {
   nl: {
-    title: 'Opvallen met',
-    titleBold: 'short-form video',
-    intro: 'MAY WAYS maakt korte en krachtige video content voor social media, gemaakt om de aandacht te pakken en vast te houden.',
-    pillars: [
-      { title: 'De duim stoppen', text: 'Elke video opent met een hook: een beeld, een beweging of een vraag die meteen nieuwsgierig maakt.' },
-      { title: 'Een verhaal in seconden', text: 'Geen losse shots, maar een mini-verhaallijn die mensen laat voelen hoe het is om er te zijn.' },
-      { title: 'Beeld blijft hangen', text: "Mensen onthouden wat ze zien. Korte video's vergroten je bereik, simpel en snel." },
-    ],
+    title: 'De kracht van',
+    titleBold: 'short-form content',
+    intro: 'Bij MAY WAYS creëren we korte, krachtige videocontent van 15 tot 60 seconden voor jouw socials. Verticale, mobile-first video’s die de aandacht grijpen, jouw merkverhaal vertellen en de beleving van jouw merk tot leven brengen. Van het eerste shot tot de laatste edit: ready to post.',
     cta: 'Ontdek short-form content',
     videoLabel: 'Voorbeeld van short-form content: bungyjump bij AJ Hackett',
   },
   en: {
-    title: 'Stand out with',
-    titleBold: 'short-form video',
-    intro: 'MAY WAYS creates short, powerful video content for social media, made to grab attention and hold it.',
-    pillars: [
-      { title: 'Stopping the thumb', text: 'Every video opens with a hook: an image, a movement or a question that sparks curiosity right away.' },
-      { title: 'A story in seconds', text: 'Not just loose shots, but a mini storyline that makes people feel what it’s like to be there.' },
-      { title: 'Visuals stick', text: 'People remember what they see. Short videos grow your reach, simply and quickly.' },
-    ],
+    title: 'The power of',
+    titleBold: 'short-form content',
+    intro: 'At MAY WAYS, we create short, powerful video content of 15 to 60 seconds for your socials. Vertical, mobile-first videos that grab attention, tell your brand story and bring your brand experience to life. From the first shot to the final edit: ready to post.',
     cta: 'Discover short-form content',
     videoLabel: 'Example of short-form content: bungy jump with AJ Hackett',
   },
@@ -43,9 +33,8 @@ const content = {
      Met knop: meer ruimte onderaan vóór "Hi, ik ben Mayra!" -->
 <section class:list={['bg-[#F4FBFB] pt-16 md:pt-28', showCta ? 'pb-16 md:pb-24' : 'pb-8 md:pb-10']}>
   <div class="mx-auto max-w-6xl px-6">
-    <!-- Mobiel: kop → telefoon → pijlers onder elkaar → knop.
-         Desktop: telefoon links; rechts de kop met alinea, daaronder de drie pijlers naast elkaar en de knop -->
-    <div class="grid gap-10 md:grid-cols-[auto_1fr] md:items-center md:gap-x-16 md:gap-y-10">
+    <!-- Mobiel: kop → telefoon → tekst → knop. Desktop: telefoon links; rechts de kop, de tekst en de knop -->
+    <div class="grid gap-10 md:grid-cols-[auto_1fr] md:items-center md:gap-x-16 md:gap-y-6">
 
       <div class="text-center md:col-start-2 md:row-start-1 md:self-end md:text-left">
         <!-- kop in twee regels: normaal, daaronder dikgedrukt -->
@@ -53,27 +42,14 @@ const content = {
           <span class="block">{content.title}</span>
           <b class="block font-semibold">{content.titleBold}</b>
         </h2>
-        <p class="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-gray-600 md:mx-0 md:text-base">{content.intro}</p>
       </div>
 
       <div class="mx-auto md:col-start-1 md:row-span-2 md:row-start-1">
-        <PhoneVideo src="/videos/portfolio/aj-hackett.mp4" poster="/images/portfolio/aj-hackett.jpg" label={content.videoLabel} />
+        <PhoneVideo icons src="/videos/portfolio/aj-hackett.mp4" poster="/images/portfolio/aj-hackett.jpg" label={content.videoLabel} />
       </div>
 
-      <!-- Drie pijlers onder de alinea: mobiel onder elkaar, desktop strak naast elkaar -->
-      <div class="md:col-start-2 md:row-start-2 md:self-start">
-        <!-- dunne lijn tussen de redenen: mobiel horizontaal, desktop verticaal -->
-        <ol class="divide-y divide-black/10 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
-          {content.pillars.map((p, i) => (
-            <li class="flex gap-3 py-4 first:pt-0 last:pb-0 md:flex-col md:gap-3 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0">
-              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1CABB0] text-[10px] font-bold text-white" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3 class="text-[15px] font-semibold leading-snug text-gray-900">{p.title}</h3>
-                <p class="mt-0.5 text-[13px] leading-relaxed text-gray-600">{p.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <div class="text-center md:col-start-2 md:row-start-2 md:self-start md:text-left">
+        <p class="mx-auto max-w-xl text-[15px] leading-relaxed text-gray-600 md:mx-0 md:text-base">{content.intro}</p>
         {showCta && (
           <div class="mt-10 text-center md:mt-8 md:text-left">
             <a

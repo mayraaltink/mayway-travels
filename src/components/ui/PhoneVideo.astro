@@ -2,27 +2,46 @@
 // src/components/ui/PhoneVideo.astro
 // Telefoon (licht schuin) waarin een eigen video speelt, 9:16. Gebruikt op de homepagina (MobileFirst)
 // en op de pagina Short-form video. De video laadt pas als hij in beeld komt en pauzeert buiten beeld.
-// small: iets kleinere telefoon (pagina Short-form video)
-type Props = { src: string; poster: string; label: string; small?: boolean };
-const { src, poster, label, small = false } = Astro.props;
+// icons: rondjes met de logo's van Instagram, TikTok en YouTube deels over de rand van de telefoon
+type Props = { src: string; poster: string; label: string; icons?: boolean };
+const { src, poster, label, icons = false } = Astro.props;
 ---
 
-<div class:list={['relative rotate-[-3deg] rounded-[2.75rem] bg-gray-950 p-2.5 shadow-[0_30px_60px_rgba(15,124,130,0.3)]', small ? 'w-[12.5rem] md:w-[14rem]' : 'w-[15rem] md:w-[17rem]']}>
-  <!-- camera-eiland bovenin -->
-  <span class="absolute left-1/2 top-4 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-gray-950" aria-hidden="true"></span>
-  <div class="relative aspect-[9/19.5] overflow-hidden rounded-[2.25rem] bg-[#0F7C82]">
-    <video
-      data-phone-video
-      data-src={src}
-      poster={poster}
-      muted
-      loop
-      playsinline
-      preload="none"
-      aria-label={label}
-      class="absolute inset-0 h-full w-full object-cover"
-    ></video>
+<div class="relative">
+  <div class="relative w-[15rem] rotate-[-3deg] rounded-[2.75rem] bg-gray-950 p-2.5 shadow-[0_30px_60px_rgba(15,124,130,0.3)] md:w-[17rem]">
+    <!-- camera-eiland bovenin -->
+    <span class="absolute left-1/2 top-4 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-gray-950" aria-hidden="true"></span>
+    <div class="relative aspect-[9/19.5] overflow-hidden rounded-[2.25rem] bg-[#0F7C82]">
+      <video
+        data-phone-video
+        data-src={src}
+        poster={poster}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={label}
+        class="absolute inset-0 h-full w-full object-cover"
+      ></video>
+    </div>
   </div>
+
+  <!-- Iconen van de drie platforms: turquoise rondjes met een wit icoon, recht onder elkaar
+       links over de rand van de telefoon, verticaal in het midden -->
+  {icons && (
+    <div class="absolute -left-5 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-3 md:-left-6">
+      <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#1CABB0] text-white shadow-lg md:h-11 md:w-11" title="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle></svg>
+      </span>
+      <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#1CABB0] text-white shadow-lg md:h-11 md:w-11" title="TikTok">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg>
+      </span>
+      <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#1CABB0] text-white shadow-lg md:h-11 md:w-11" title="YouTube Shorts">
+        <!-- strak YouTube-logo: gevuld wit vlak met een turquoise afspeelknopje -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="#1CABB0"></path></svg>
+      </span>
+    </div>
+  )}
 </div>
 
 <script>

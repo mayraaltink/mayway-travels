@@ -29,7 +29,8 @@ const usedTerms = terms.filter((term) => parts.some((p) => p.term === term));
 ---
 
 <!-- Zelfde hoogte als de hero op community (schermhoog, minimaal 640px) -->
-<section class="hero relative flex h-[100svh] min-h-[640px] overflow-hidden rounded-b-[60px] bg-[#0F7C82] md:rounded-b-[80px]">
+<!-- Mobiel: precies één 9:16-beeld hoog. Desktop: schermhoog (minimaal 640px), zelfde als community -->
+<section class="hero relative flex aspect-[9/16] overflow-hidden md:aspect-auto md:h-[100svh] md:min-h-[640px] rounded-b-[60px] bg-[#0F7C82] md:rounded-b-[80px]">
 
   <!-- Foto: Sydney Opera House (was eerst de header van For Brands; die heeft nu de supfoto).
        Mobiel: staande foto van dezelfde dag (about/sydney-opera.jpg), zodat je veel meer van het gebouw ziet.

@@ -45,7 +45,8 @@ const destinations = [
 
     <!-- HERO -->
     <!-- Zelfde afmetingen als de hero op For Brands, zodat de titel op exact dezelfde plek staat -->
-    <div class="relative flex min-h-[640px] h-[100svh] items-center justify-center overflow-hidden rounded-b-[48px] md:rounded-b-[80px]">
+    <!-- Mobiel: precies één 9:16-beeld hoog. Desktop: schermhoog (minimaal 640px) -->
+    <div class="relative flex aspect-[9/16] md:aspect-auto md:min-h-[640px] md:h-[100svh] items-center justify-center overflow-hidden rounded-b-[48px] md:rounded-b-[80px]">
 
       <!-- Donkere laag, sterker links achter de tekst en bovenin voor het menu (zoals de homepagina) -->
       <div class="absolute inset-0 z-10 bg-black/20"></div>

@@ -201,8 +201,8 @@ export const ui = {
 'forBrands.hero.location': 'Margaret River · Australia',
 
 
-'forBrands.services.title1': 'Together, we create',
-'forBrands.services.title2': 'moments that stick.',
+'forBrands.services.title1': 'Together, we bring',
+'forBrands.services.title2': 'your brand to life.',
 'forBrands.services.mission': 'I believe in the power of real experiences: showing what it is really like, so people want to experience it themselves.',
 'forBrands.services.more': 'Learn more',
 'home.services.more': 'Discover more',
@@ -1313,8 +1313,8 @@ fiji_intro_cta: "Start planning your trip",
 'forBrands.hero.location': 'Margaret River · Australië',
 
 
-'forBrands.services.title1': 'Samen creëren we',
-'forBrands.services.title2': 'momenten die bijblijven.',
+'forBrands.services.title1': 'Samen brengen we',
+'forBrands.services.title2': 'jouw merk tot leven.',
 'forBrands.services.mission': 'Ik geloof in de kracht van échte ervaringen: laten zien hoe het is, zodat mensen het zelf willen beleven.',
 'forBrands.services.more': 'Meer info',
 'home.services.more': 'Ontdek meer',
@@ -1413,7 +1413,7 @@ Met MAY WAYS wil ik je inspireren om nieuwsgierig te blijven, je grenzen te verl
     'community.titleHighlight': 'volgende avontuur?',
 'community.title': 'Community',
 'community.hero.headline': 'Reis mee en ervaar het zelf',
-'community.hero.line': 'Samen beleven we momenten die bijblijven.',
+'community.hero.line': 'Samen creëren we momenten die bijblijven.',
 'community.hero.location': 'Kakadu · Australië',
 'moments.title': 'MAY Moments',
 'moments.intro': 'Een verzameling van avonturen en ervaringen die me altijd bijblijven. Swipe mee en ontdek mijn MAY MOMENTS.',

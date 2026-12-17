@@ -1356,7 +1356,7 @@ fiji_intro_cta: "Start planning your trip",
 
 'forBrands.services.3.intro': 'Wil je jouw merk laten zien aan een publiek dat dol is op grenzen verleggen en avontuur? Via mijn eigen kanalen neem ik mijn volgers mee naar jouw bestemming, product of ervaring. Geen standaard reclame, maar een eerlijk verhaal dat past bij mij én bij jouw merk.',
 'forBrands.services.3.offer': '',
-'forBrands.services.1.title': 'Short-form video & content creatie',
+'forBrands.services.1.title': 'Short-form video & contentcreatie',
 'forBrands.services.1.desc': "Van contentdagen tot bijzondere merkbelevingen. Ik leg ervaringen, events en verhalen vast in authentieke short-form video's die de beleving van jouw merk tot leven brengen.",
 'forBrands.services.2.title': 'Social media beheer',
 'forBrands.services.2.desc': 'Van strategie en contentplanning tot community management. Ik help merken hun socialmediakanalen versterken met creatieve content, een herkenbare uitstraling en een betrokken online community.',

@@ -1,0 +1,54 @@
+---
+// src/components/ui/BackLink.astro
+// Rond terug-pijltje linksboven op een losse pagina (short-form video, social media pakket).
+// Kwam je van een pagina op deze site (bijv. de homepagina of For Brands), dan gaat de knop
+// terug via de browser: je komt weer precies op de plek waar je was gebleven.
+// Kom je van buiten (Google, een gedeelde link), dan gaat hij naar de fallback-pagina (standaard For Brands).
+import { defaultLang } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale || defaultLang) as 'nl' | 'en';
+const { fallback = `/${lang}/for-brands`, class: className } = Astro.props as { fallback?: string; class?: string };
+
+const labels = {
+  nl: { back: 'Terug', home: 'Terug naar home', forBrands: 'Terug naar For Brands' },
+  en: { back: 'Back', home: 'Back to home', forBrands: 'Back to For Brands' },
+}[lang];
+---
+
+<a
+  href={fallback}
+  data-back-link
+  data-label-home={labels.home}
+  data-label-forbrands={labels.forBrands}
+  aria-label={labels.forBrands}
+  title={labels.forBrands}
+  class:list={['inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1CABB0] text-white shadow-[0_10px_25px_rgba(15,124,130,0.35)] transition hover:bg-[#15939a]', className]}
+>
+  <!-- zelfde stijl als het "terug naar boven"-pijltje (BackToTop), alleen naar links -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+</a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-back-link]').forEach((link) => {
+    let from: URL | null = null;
+    try {
+      if (document.referrer) from = new URL(document.referrer);
+    } catch {}
+    const sameSite = from && from.origin === location.origin && from.pathname !== location.pathname;
+    if (!sameSite || !from) return; // van buiten: gewone link naar de fallback-pagina
+
+    // omschrijving (bij muis erop / voor schermlezers) aanpassen aan waar je vandaan kwam
+    const path = from.pathname.replace(/\/$/, '');
+    const label = /^\/(nl|en)$/.test(path) || path === '' ? link.dataset.labelHome : path.endsWith('/for-brands') ? link.dataset.labelForbrands : undefined;
+    if (label) {
+      link.setAttribute('aria-label', label);
+      link.title = label;
+    }
+
+    // terug via de browser: je komt weer op dezelfde plek op de vorige pagina
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      history.back();
+    });
+  });
+</script>

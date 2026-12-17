@@ -7,6 +7,7 @@
 // Hier komen "Ontdek short-form content" (homepagina) en de knop bij service 02 op For Brands uit.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhoneVideo from './PhoneVideo.astro';
+import BackLink from './BackLink.astro';
 import { ui, defaultLang } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale || defaultLang) as 'nl' | 'en';
@@ -94,8 +95,12 @@ const content = {
   <!-- 1. DE KRACHT VAN SHORT-FORM: telefoon + titel, tekst en knop compact naast elkaar.
        Mobiel: telefoon → titel → tekst → knop. Desktop: telefoon links, tekst rechts er dicht naast -->
   <!-- compact: weinig ruimte boven/onder; tekst staat bovenaan naast de telefoon (niet verticaal gecentreerd) -->
-  <section class="overflow-hidden bg-[#F4FBFB] px-6 pb-16 pt-32 md:pb-24 md:pt-40">
-    <!-- telefoon en tekst samen als één groep in het midden van de pagina, verticaal op dezelfde middenlijn -->
+  <section class="overflow-hidden bg-[#F4FBFB] px-6 pb-16 pt-24 md:pb-24 md:pt-40">
+    <!-- Terug-pijltje linksboven (alleen mobiel): terug naar de pagina waar je vandaan kwam (homepagina of For Brands), op dezelfde plek -->
+    <div class="mb-6 md:hidden">
+      <BackLink />
+    </div>
+
     <!-- Mobiel: titel + alinea's → telefoon → "Zo maakt short-form video content het verschil".
          Pc: telefoon links (over beide rijen, verticaal in het midden), rechts de tekst met daaronder het verschil-blok -->
     <div class="mx-auto grid max-w-5xl justify-center gap-10 md:grid-cols-[auto_minmax(0,36rem)] md:gap-x-16 md:gap-y-0">

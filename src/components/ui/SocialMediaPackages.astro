@@ -5,6 +5,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ui, defaultLang } from '../../i18n/ui';
 import { packages } from '../../data/packages';
+import BackLink from './BackLink.astro';
 
 const lang = (Astro.currentLocale || defaultLang) as 'nl' | 'en';
 
@@ -29,7 +30,11 @@ const messages = { sending: t('pkg.form.sending'), error: t('pkg.form.error') };
     <!-- Het pakket: één turquoise kaart in het midden. Geen losse kop erboven: de titel van de kaart is de kop van de pagina.
          Titel en zin in het midden; de lijst staat als blok in het midden met de vinkjes netjes onder elkaar,
          en de knop staat links onder de vinkjes -->
-    <section class="px-4 pb-20 pt-28 md:px-6 md:pb-28 md:pt-36">
+    <section class="px-4 pb-20 pt-24 md:px-6 md:pb-28 md:pt-36">
+      <!-- Terug-pijltje linksboven (alleen mobiel): terug naar de pagina waar je vandaan kwam (bijv. For Brands), op dezelfde plek -->
+      <div class="mb-6 px-2 md:hidden">
+        <BackLink />
+      </div>
       <div class="mx-auto max-w-4xl">
         {items.map((p) => (
           <article class="rounded-[2rem] bg-[#0F7C82] p-7 text-center text-white shadow-[0_30px_60px_rgba(15,124,130,0.3)] md:rounded-[2.5rem] md:p-12">

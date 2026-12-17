@@ -201,8 +201,8 @@ export const ui = {
 'forBrands.hero.location': 'Margaret River · Australia',
 
 
-'forBrands.services.title1': 'Together, we bring',
-'forBrands.services.title2': 'your brand to life.',
+'forBrands.services.title1': 'Together, we create',
+'forBrands.services.title2': 'moments that stick.',
 'forBrands.services.mission': 'I believe in the power of real experiences: showing what it is really like, so people want to experience it themselves.',
 'forBrands.services.more': 'Learn more',
 'home.services.more': 'Discover more',
@@ -219,6 +219,7 @@ export const ui = {
 'pkg.choose': 'Book a free intro call',
 'pkg.custom': 'Looking for something more tailored? Let me know in the form and we\'ll explore the possibilities together.',
 'pkg.form.title': 'Book a free intro call',
+'pkg.form.instagram': 'Your current Instagram business profile (e.g. @yourbusiness)',
 'pkg.form.intro': 'Leave your details and tell me a little about your brand. I will reply within a few working days.',
 'pkg.form.package': 'Package',
 'pkg.form.unsure': 'I am not sure yet / custom',
@@ -267,17 +268,17 @@ export const ui = {
 
 // portfolio
 'portfolio.eyebrow': 'Portfolio',
-'portfolio.title': 'My projects',
+'portfolio.title': 'More projects',
 'portfolio.home.title': 'The power of',
 'portfolio.home.titleBold': 'short-form content',
-'portfolio.home.intro': 'At MAY WAYS, we create short, powerful video content of 15 to 60 seconds for your socials. Vertical, mobile-first videos that bring your brand experience to life.',
+'portfolio.home.intro': 'At MAY WAYS, we create short, powerful video content for your socials. Vertical, mobile-first videos that bring your brand experience to life.',
 'portfolio.home.cta': 'Discover short-form content',
 'portfolio.view': 'Watch video',
 'portfolio.more': 'More content',
 'portfolio.photos': 'Photos',
 'portfolio.cta': 'See more on Instagram',
 'portfolio.contact': "Let's connect",
-'portfolio.all': 'View more projects',
+'portfolio.all': 'More projects',
 
 
 
@@ -1312,8 +1313,8 @@ fiji_intro_cta: "Start planning your trip",
 'forBrands.hero.location': 'Margaret River · Australië',
 
 
-'forBrands.services.title1': 'Samen brengen we',
-'forBrands.services.title2': 'jouw merk tot leven.',
+'forBrands.services.title1': 'Samen creëren we',
+'forBrands.services.title2': 'momenten die bijblijven.',
 'forBrands.services.mission': 'Ik geloof in de kracht van échte ervaringen: laten zien hoe het is, zodat mensen het zelf willen beleven.',
 'forBrands.services.more': 'Meer info',
 'home.services.more': 'Ontdek meer',
@@ -1330,6 +1331,7 @@ fiji_intro_cta: "Start planning your trip",
 'pkg.choose': 'Plan een gratis kennismaking',
 'pkg.custom': 'Zoek je iets op maat? Laat het weten in het formulier, dan bekijken we samen de mogelijkheden.',
 'pkg.form.title': 'Plan een gratis kennismaking',
+'pkg.form.instagram': 'Jouw huidige Instagram-bedrijfsprofiel (bijv. @jouwbedrijf)',
 'pkg.form.intro': 'Laat je gegevens achter en vertel kort iets over je merk. Ik reageer binnen een paar werkdagen.',
 'pkg.form.package': 'Pakket',
 'pkg.form.unsure': 'Ik weet het nog niet / maatwerk',
@@ -1377,17 +1379,17 @@ fiji_intro_cta: "Start planning your trip",
 
 // portfolio
 'portfolio.eyebrow': 'Portfolio',
-'portfolio.title': 'Mijn projecten',
+'portfolio.title': 'Meer projecten',
 'portfolio.home.title': 'De kracht van',
 'portfolio.home.titleBold': 'short-form content',
-'portfolio.home.intro': 'Bij MAY WAYS creëren we korte, krachtige videocontent van 15 tot 60 seconden voor jouw socials. Verticale, mobile-first video’s die de beleving van jouw merk tot leven brengen.',
+'portfolio.home.intro': 'Bij MAY WAYS creëren we korte, krachtige videocontent voor jouw socials. Verticale, mobile-first video’s die de beleving van jouw merk tot leven brengen.',
 'portfolio.home.cta': 'Ontdek short-form content',
 'portfolio.view': 'Bekijk video',
 'portfolio.more': 'Meer content',
 'portfolio.photos': "Foto's",
 'portfolio.cta': 'Bekijk meer op Instagram',
 'portfolio.contact': "Let's connect",
-'portfolio.all': 'Bekijk meer projecten',
+'portfolio.all': 'Meer projecten',
 
 
 'travelAdvice.hero.desc': `Vaak begint het mooiste avontuur juist op het moment dat je iets doet wat je spannend vindt. Alleen op reis gaan, naar het buitenland verhuizen, nieuwe mensen ontmoeten of eindelijk die stap zetten waar je al zo lang over nadenkt.

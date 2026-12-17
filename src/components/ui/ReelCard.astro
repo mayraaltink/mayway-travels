@@ -62,19 +62,20 @@ const linkProps = video ? {} : { href, target: '_blank', rel: 'noopener noreferr
     </span>
   )}
 
-  <!-- Rechts: aantal weergaven, zoals bij Reels in de Instagram-app -->
+  <!-- Rechtsonder: aantal weergaven, onderkant gelijk met de witte titel (zelfde afstand tot de rand als de titel: p-4 / md:p-5) -->
   {views && (
-    <span class:list={['pointer-events-none absolute flex flex-col items-center gap-0.5 text-white drop-shadow', lg ? 'bottom-24 right-3 md:bottom-28' : 'bottom-3 right-2']}>
-      <svg xmlns="http://www.w3.org/2000/svg" width={lg ? 24 : 18} height={lg ? 24 : 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
-      <span class:list={['font-semibold', lg ? 'text-xs' : 'text-[10px]']}>{views}</span>
+    <span class:list={['pointer-events-none absolute flex flex-col items-center gap-0.5 text-white drop-shadow', lg ? 'bottom-4 right-4 md:bottom-5 md:right-5' : 'bottom-3 right-2']}>
+      <!-- oogje en cijfer overal even groot (15px / 11px), ook bij de blokjes en de grote video bij "Meer projecten" -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      <span class="text-[11px] font-semibold">{views}</span>
     </span>
   )}
 
   <!-- Onderaan: merk + titel (grote kaarten) -->
   {lg && (brand || title) && (
     <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4 pr-14 md:p-5 md:pr-16">
-      {brand && <p class="text-[0.65rem] uppercase tracking-[0.2em] text-[#4ED2CE] md:text-xs">{brand}</p>}
-      {title && <p class="mt-1 text-base font-semibold leading-tight md:text-lg">{title}</p>}
+      {brand && <p class="text-[0.6rem] uppercase tracking-[0.2em] text-[#4ED2CE] md:text-[0.65rem]">{brand}</p>}
+      {title && <p class="mt-1 text-sm font-semibold leading-tight md:text-base">{title}</p>}
       {!video && (
         <p class="mt-3 hidden items-center gap-1.5 text-xs text-white/80 opacity-0 transition duration-300 group-hover:opacity-100 md:flex">
           {viewLabel}

@@ -71,14 +71,12 @@ const messages = { sending: t('pkg.form.sending'), error: t('pkg.form.error') };
             <h2 class="text-3xl font-semibold leading-[1.0] tracking-tight text-black md:text-[2.5rem]">{t('pkg.form.title')}</h2>
             <p class="mt-3 text-[15px] leading-relaxed text-gray-600 md:text-base">{t('pkg.form.intro')}</p>
 
-            <!-- Er is één pakket: dat gaat automatisch mee met de aanvraag -->
-            <input type="hidden" name="pakket" value={items[0].name} />
-
             <div class="mt-8 grid gap-3 sm:grid-cols-2">
               <input name="naam" required maxlength="80" placeholder={t('pkg.form.name')} class="rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#1CABB0]" />
               <input name="bedrijf" required maxlength="80" placeholder={t('pkg.form.company')} class="rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#1CABB0]" />
             </div>
             <input name="email" type="email" required maxlength="120" placeholder={t('pkg.form.email')} class="mt-3 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#1CABB0]" />
+            <input name="instagram" maxlength="120" placeholder={t('pkg.form.instagram')} class="mt-3 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#1CABB0]" />
             <textarea name="bericht" rows="4" maxlength="1500" placeholder={t('pkg.form.message')} class="mt-3 w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#1CABB0]"></textarea>
 
             <!-- Spam-val: onzichtbaar voor mensen -->
@@ -149,20 +147,22 @@ const messages = { sending: t('pkg.form.sending'), error: t('pkg.form.error') };
     submit.textContent = messages.sending;
     try {
       const data = Object.fromEntries(new FormData(form));
-      logToSheet({ bron: 'Pakketformulier', naam: data.naam, email: data.email, bedrijf: data.bedrijf,
-        pakket: data.pakket, bericht: data.bericht, botcheck: data.botcheck });
+      // CRM-sheet "MAY WAYS – Aanvragen CRM": alleen de aanvraag zelf, geen pakket
+      logToSheet({ bron: 'Kennismakingsformulier', onderwerp: 'Gratis kennismaking social media',
+        naam: data.naam, email: data.email, bedrijf: data.bedrijf, instagram: data.instagram,
+        bericht: data.bericht, botcheck: data.botcheck });
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify({
           access_key: '026a1614-327e-4e4b-bdb4-d41e59fe8520',
-          subject: `Nieuwe pakketaanvraag: ${data.pakket}`,
+          subject: 'Nieuwe aanvraag: gratis kennismaking social media',
           from_name: 'MAY WAYS website',
           replyto: data.email,
-          Pakket: data.pakket,
           Naam: data.naam,
           Bedrijf: data.bedrijf,
           Email: data.email,
+          Instagram: data.instagram || '-',
           Bericht: data.bericht || '-',
           botcheck: data.botcheck || '',
         }),

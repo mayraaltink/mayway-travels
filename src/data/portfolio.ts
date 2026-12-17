@@ -26,22 +26,34 @@ export type MoreProject = {
   cover: string;
   video?: string;
   views?: string;
+  // optioneel: merk + titel linksonder op het blokje
+  brand?: string;
+  title?: string;
+  // optioneel: extra CSS voor de omslagfoto, bijv. inzoomen zodat tekst in de video op dezelfde hoogte staat als bij de andere
+  coverStyle?: string;
 };
 
 export const featured: FeaturedProject[] = [
-  { brand: 'Pure Milford', title: "Into New Zealand's fjords", href: 'https://www.instagram.com/p/DZZD31-xcip/', cover: 'pure-milford.jpg', video: 'pure-milford.mp4', home: true },
+  // volgorde: AJ Hackett → Island hopping → Pure Milford (deze drie op de homepagina), daarna Mojo Surf
+  { brand: 'AJ Hackett', title: 'Jump into a new chapter', href: 'https://www.instagram.com/p/DZfxVNqNaAi/', cover: 'aj-hackett.jpg', video: 'aj-hackett.mp4', views: '68,9K', home: true },
   // Eigen content voor mijn persoonlijke Instagram
-  { brand: '@mayraaltink', title: 'Island hopping', href: 'https://www.instagram.com/mayraaltink/', cover: 'boot-drone.jpg', video: 'boot-drone.mp4' },
-  { brand: 'AJ Hackett', title: 'Jump into a new chapter', href: 'https://www.instagram.com/p/DZfxVNqNaAi/', cover: 'aj-hackett.jpg', video: 'aj-hackett.mp4', home: true },
-  { brand: 'Mojo Surf', title: 'Wavy week', href: 'https://www.instagram.com/p/DVnsul6EX6v/', cover: 'mojo-surf.jpg', video: 'mojo-surf.mp4', home: true },
+  { brand: '@mayraaltink', title: 'Island hopping', href: 'https://www.instagram.com/mayraaltink/', cover: 'boot-drone.jpg', video: 'boot-drone.mp4', views: '24,8K', home: true },
+  { brand: 'Pure Milford', title: "Into New Zealand's fjords", href: 'https://www.instagram.com/p/DZZD31-xcip/', cover: 'pure-milford.jpg', video: 'pure-milford.mp4', views: '15,8K', home: true },
+  { brand: 'Mojo Surf', title: 'Wavy week', href: 'https://www.instagram.com/p/DVnsul6EX6v/', cover: 'mojo-surf.jpg', video: 'mojo-surf.mp4', views: '36,2K' },
 ];
 
 export const more: MoreProject[] = [
-  // Instagram: The Gibbon Experience
-  { type: 'video', href: 'https://www.instagram.com/reel/Cyd4KKUP79o/', cover: 'gibbon-cover.jpg' },
-  // TikTok: skydiven
-  { type: 'video', href: 'https://www.tiktok.com/@mayraxaltink/video/7650003757438078241', cover: 'skydive-cover.jpg' },
+  // TikTok: Vital Acne Instituut (voedselintolerantie testen)
+  { type: 'video', href: 'https://www.tiktok.com/@mayraxaltink/video/7709974205395143968', cover: 'intolerantie.jpg', views: '452K', brand: 'Vital Acne Instituut', title: 'Voedselintolerantie testen',
+    // ingezoomd (1,22×) zodat de tekst in de video ongeveer even groot is als bij de pannenkoekenboot,
+    // en zo gericht (41% van boven) dat hij ook op dezelfde hoogte staat (±19% van boven)
+    coverStyle: 'transform: scale(1.22); transform-origin: 50% 41%' },
+  // TikTok: De Pannenkoekenboot Amsterdam
+  { type: 'video', href: 'https://www.tiktok.com/@mayraxaltink/video/7710660991968693537', cover: 'pannenkoek.jpg', views: '32,5K', brand: 'De Pannenkoekenboot', title: 'Hotspot van Amsterdam' },
 ];
+
+// Grote liggende video bij "Meer projecten" (For Brands), over de volle breedte boven de blokjes. Eigen bestand, 1080p.
+export const bigVideo = { video: 'hagiang.mp4', cover: 'hagiang.jpg', brand: "Mama's Homestay", title: 'Ha Giang: 4 days looped', views: '36K' };
 
 export type PhotoProject = {
   brand?: string;

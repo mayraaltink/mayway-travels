@@ -36,7 +36,7 @@ export const packages: Package[] = [
     },
     items: {
       nl: [
-        'Content shoot per maand bij jou op locatie (max. 3 uur)',
+        'Content shoots bij jou op locatie, afgestemd op jouw contentplanning',
         'Mobile-first video en foto, volledig gemonteerd en klaar om te posten',
         'Reels editen met virale audio en actuele trends',
         '8–10 posts per maand, waarvan 4 short-form video’s per maand',
@@ -50,7 +50,7 @@ export const packages: Package[] = [
         'Maandelijkse resultatenanalyse',
       ],
       en: [
-        'Monthly content shoot at your location (max. 3 hours)',
+        'Content shoots at your location, aligned with your content planning',
         'Mobile-first video and photo, fully edited and ready to post',
         'Reels editing with viral audio and current trends',
         '8–10 posts per month, including 4 short-form videos per month',

@@ -22,11 +22,11 @@ const withBold = (s: string) =>
     .replace(/\*\*(.+?)\*\*/g, '<b class="font-semibold text-gray-900">$1</b>');
 
 // lijn-iconen bij de vier redenen van "Waarom het werkt" (zelfde volgorde als content.reasons):
-// oog (visueel), mensen met plus (bereik), telefoon (doelgroep), pijlen in een cirkel (hergebruik)
+// mensen met plus (bereik), telefoon (doelgroep), oog (blijft hangen), pijlen in een cirkel (hergebruik)
 const reasonIcons = [
-  '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle>',
   '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6"></path><path d="M22 11h-6"></path>',
   '<rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path>',
+  '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle>',
   '<path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path>',
 ];
 
@@ -37,24 +37,24 @@ const content = {
     whatTitleBold: 'short-form content',
     // **woorden** tussen dubbele sterretjes worden dikgedrukt
     whatParagraphs: [
-      "**In een wereld waarin we dagelijks talloze video's voorbij zien komen, heb je maar een paar seconden om de aandacht te grijpen. Short-form content maakt precies daarin het verschil.**",
+      "**Elke dag worden we op social media overspoeld met video's, en als merk heb je maar een paar seconden om op te vallen. Pakkende short-form content maakt in die seconden het verschil en bepaalt of iemand blijft hangen.**",
       "Bij MAY WAYS creëren we korte video's van 15 tot 60 seconden voor Instagram Reels, TikTok en YouTube Shorts. Verticale, mobile-first video's die jouw merkverhaal vertellen, de beleving overbrengen en gemaakt zijn om op te vallen tijdens het scrollen.",    ],
     powerTitle: 'Zo maakt short-form video content',
     powerTitleBold: 'het verschil',
     reasons: [
-      { title: 'Visueel blijft hangen', text: 'Een krachtige korte video brengt jouw sfeer en boodschap duidelijk over. Zo blijft het hangen.' },
       { title: 'Bereik buiten je volgers', text: "Korte video's worden ook getoond aan mensen die je nog niet volgen. Zo bereik je nieuwe mensen die bij jouw merk passen." },
-      { title: 'Hier kijkt je doelgroep', text: "Op TikTok, Instagram en YouTube brengt je doelgroep elke dag tijd door. Daar draait alles om korte, pakkende video's." },
-      { title: 'Eén keer maken, vaak inzetten', text: 'Eén video werkt op je socials, je website en in advertenties.' },
+      { title: 'Hier kijkt je doelgroep', text: "Op TikTok, Instagram en YouTube brengt je doelgroep elke dag tijd door, en daar draait alles om korte, pakkende video's." },
+      { title: 'Blijft hangen', text: 'Beeld, beweging en geluid brengen jouw sfeer en boodschap in een paar seconden over, en dat onthouden mensen.' },
+      { title: 'Eén keer maken, vaak inzetten', text: 'Eén video werkt op je socials, je website, in nieuwsbrieven en in advertenties. Zo haal je meer uit elke shoot.' },
     ],
-    doTitle: 'Zo pakken wij',
-    doTitleBold: 'het aan',
+    doTitle: 'Dit is',
+    doTitleBold: 'hoe wij werken',
     doIntro: 'Elke short-form video draait om één duidelijke boodschap. Van concept tot edit zorgen we dat die in seconden overkomt.',
     steps: [
       { title: 'Eén video, één boodschap', text: 'We bedenken het concept, de boodschap en de verhaallijn. Zo is elke video helder en to the point.' },
       { title: 'De duim stoppen', text: 'Elke video opent met een hook: een beeld, een beweging of een vraag die meteen nieuwsgierig maakt.' },
-      { title: 'Een verhaal in seconden', text: 'Geen losse shots, maar een mini-verhaallijn die kijkers laat voelen hoe het is om erbij te zijn én jouw boodschap overbrengt.' },
-      { title: 'Content die meegaat', text: 'Beelden die we nu filmen, kunnen we later inzetten voor meer en nieuwe concepten.' },
+      { title: 'Een verhaal in seconden', text: 'Geen losse shots, maar een mini-verhaallijn met een begin en een eind, die jouw boodschap overbrengt.' },
+      { title: 'Content die meegaat', text: "Ik film clips, zodat de beelden later ook bruikbaar zijn voor nieuwe video's en meerdere kanalen. Zo halen we het meeste uit de shoots." },
     ],
     cta: 'Bespreek de mogelijkheden',
     videoLabel: 'Voorbeeld van short-form content: bungyjump bij AJ Hackett',
@@ -64,24 +64,24 @@ const content = {
     whatTitle: 'The power of',
     whatTitleBold: 'short-form content',
     whatParagraphs: [
-      '**In a world where we see countless videos pass by every day, you only have a few seconds to grab attention. That’s exactly where short-form content makes the difference.**',
+      '**Every day, we’re flooded with videos on social media, and as a brand you only have a few seconds to stand out. Catchy short-form content makes the difference in those seconds and decides whether someone sticks around.**',
       'At MAY WAYS, we create short videos of 15 to 60 seconds for Instagram Reels, TikTok and YouTube Shorts. Vertical, mobile-first videos that tell your brand story, convey the experience and are made to stand out while scrolling.',    ],
     powerTitle: 'How short-form video content',
     powerTitleBold: 'makes the difference',
     reasons: [
-      { title: 'Visuals stick', text: 'A powerful short video gets your vibe and message across clearly. That’s how it sticks.' },
       { title: 'Reach beyond your followers', text: "Short videos are also shown to people who don't follow you yet. That's how you reach new people who fit your brand." },
-      { title: 'Where your audience is', text: 'Your audience spends time on TikTok, Instagram and YouTube every day. Everything there revolves around short, engaging videos.' },
-      { title: 'Create once, use often', text: 'One video works on your socials, your website and in ads.' },
+      { title: 'Where your audience is', text: 'Your audience spends time on TikTok, Instagram and YouTube every day, and everything there revolves around short, engaging videos.' },
+      { title: 'It sticks', text: 'Visuals, movement and sound get your vibe and message across in a few seconds, and that’s what people remember.' },
+      { title: 'Create once, use often', text: 'One video works on your socials, your website, in newsletters and in ads. That way you get more out of every shoot.' },
     ],
     doTitle: 'This is',
-    doTitleBold: 'our approach',
+    doTitleBold: 'how we work',
     doIntro: 'Every short-form video revolves around one clear message. From concept to edit, we make sure it lands within seconds.',
     steps: [
       { title: 'One video, one message', text: 'We come up with the concept, the message and the storyline. That way, every video is clear and to the point.' },
       { title: 'Stopping the thumb', text: 'Every video opens with a hook: an image, a movement or a question that sparks curiosity right away.' },
-      { title: 'A story in seconds', text: 'Not just loose shots, but a mini storyline that makes viewers feel what it’s like to be there and gets your message across.' },
-      { title: 'Content that lasts', text: 'Footage we film now can be used later for more and new concepts.' },
+      { title: 'A story in seconds', text: 'Not just loose shots, but a mini storyline with a beginning and an end that gets your message across.' },
+      { title: 'Content that lasts', text: 'I film clips so the footage can later be used for new videos and multiple channels. That way we get the most out of every shoot.' },
     ],
     cta: 'Discuss the possibilities',
     videoLabel: 'Example of short-form content: bungy jump with AJ Hackett',
@@ -101,16 +101,17 @@ const content = {
     <div class="mx-auto grid max-w-5xl justify-center gap-10 md:grid-cols-[auto_minmax(0,36rem)] md:gap-x-16 md:gap-y-0">
 
       <!-- Telefoon met een zachte turquoise vlek erachter -->
-      <div class="relative order-2 mx-auto md:order-none md:col-start-1 md:row-span-2 md:row-start-1 md:self-center">
+      <!-- pc: iets hoger dan het midden (-translate-y-16) -->
+      <div class="relative order-2 mx-auto md:order-none md:col-start-1 md:row-span-2 md:row-start-1 md:-translate-y-16 md:self-center">
         <div class="absolute left-1/2 top-1/2 -z-0 h-[115%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4ED2CE]/25 blur-2xl" aria-hidden="true"></div>
         <div class="relative">
           <PhoneVideo icons src="/videos/portfolio/aj-hackett.mp4" poster="/images/portfolio/aj-hackett.jpg" label={content.videoLabel} />
         </div>
       </div>
 
-      <!-- ook op mobiel links: titel recht boven "In een wereld waarin…" -->
+      <!-- ook op mobiel links: titel recht boven de eerste alinea -->
       <div class="order-1 text-left md:order-none md:col-start-2 md:row-start-1 md:self-end">
-        <h1 class="mx-auto max-w-xl text-4xl md:mx-0 font-normal leading-[1.05] tracking-tight text-black md:text-[3.375rem]">
+        <h1 class="mx-auto max-w-xl text-5xl md:mx-0 font-normal leading-[1.05] tracking-tight text-black md:text-[3.375rem]">
           <span class="block">{content.whatTitle}</span>
           <b class="block font-semibold">{content.whatTitleBold}</b>
         </h1>

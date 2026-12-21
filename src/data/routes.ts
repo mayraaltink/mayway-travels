@@ -56,6 +56,33 @@ export const australiaRoutes: RouteDef[] = [
     ],
   },
   {
+    key: "routes.red",
+    stops: [
+      { name: "Alice Springs", img: au("red-3"), x: 507, y: 293 },
+      { name: "Kings Canyon", img: au("red-4"), x: 469, y: 303 },
+      { name: "Mount Conner", img: au("red-mount-conner"), x: 475, y: 328 },
+      { name: "Uluru", img: au("red-1"), x: 462, y: 324 },
+      { name: "Kata Tjuta", img: au("red-2"), x: 452, y: 320 },
+    ],
+  },
+  {
+    key: "routes.top",
+    stops: [
+      { name: "Darwin", img: au("top-1"), x: 467, y: 86 },
+      { name: "Adelaide River", img: au("top-7"), x: 484, y: 89 },
+      { name: "Kakadu National Park", img: au("top-2"), x: 502, y: 91 },
+      { name: "Yellow Water", img: au("top-yellow-water"), x: 496, y: 95 },
+      { name: "Katherine Gorge", img: au("top-6"), x: 494, y: 119 },
+      { name: "Litchfield National Park", img: au("top-3"), x: 469, y: 99 },
+    ],
+    extras: [
+      { name: "Jim Jim Falls", x: 505, y: 98 },
+      { name: "Maguk (Barramundi Gorge)", x: 500, y: 101 },
+      { name: "Upper Ikoymarrwa Falls", x: 502, y: 103 },
+      { name: "Gunlom Falls", x: 498, y: 105 },
+    ],
+  },
+  {
     key: "routes.west",
     stops: [
       { name: "Perth", img: au("west-1"), x: 221, y: 446 },
@@ -90,33 +117,6 @@ export const australiaRoutes: RouteDef[] = [
       { name: "Esperance", img: au("south-7"), x: 309, y: 481 },
       { name: "Cape Le Grand National Park", img: au("south-8"), x: 319, y: 480 },
       { name: "Duke of Orleans Bay", img: au("south-duke-of-orleans"), x: 327, y: 479 },
-    ],
-  },
-  {
-    key: "routes.red",
-    stops: [
-      { name: "Alice Springs", img: au("red-3"), x: 507, y: 293 },
-      { name: "Kings Canyon", img: au("red-4"), x: 469, y: 303 },
-      { name: "Mount Conner", img: au("red-mount-conner"), x: 475, y: 328 },
-      { name: "Uluru", img: au("red-1"), x: 462, y: 324 },
-      { name: "Kata Tjuta", img: au("red-2"), x: 452, y: 320 },
-    ],
-  },
-  {
-    key: "routes.top",
-    stops: [
-      { name: "Darwin", img: au("top-1"), x: 467, y: 86 },
-      { name: "Adelaide River", img: au("top-7"), x: 484, y: 89 },
-      { name: "Kakadu National Park", img: au("top-2"), x: 502, y: 91 },
-      { name: "Yellow Water", img: au("top-yellow-water"), x: 496, y: 95 },
-      { name: "Katherine Gorge", img: au("top-6"), x: 494, y: 119 },
-      { name: "Litchfield National Park", img: au("top-3"), x: 469, y: 99 },
-    ],
-    extras: [
-      { name: "Jim Jim Falls", x: 505, y: 98 },
-      { name: "Maguk (Barramundi Gorge)", x: 500, y: 101 },
-      { name: "Upper Ikoymarrwa Falls", x: 502, y: 103 },
-      { name: "Gunlom Falls", x: 498, y: 105 },
     ],
   },
 ];

@@ -985,8 +985,7 @@ const clientData = routes.map((r) => ({
       // routes zonder foto's: fotovak verbergen en de afbeelding ook niet laden
       const withPhotos = routes[routeIdx].photos;
       photo.parentElement!.classList.toggle("hidden", !withPhotos);
-      sheetPhoto.parentElement!.classList.toggle("hidden", !withPhotos);
-      photo.alt = stop.name;
+      sheetPhoto.parentElement!.classList.toggle("hidden", !withPhotos);      photo.alt = stop.name;
       photo.classList.remove("is-broken");
       if (withPhotos) photo.src = stop.img;
       photo.style.objectPosition = stop.pos;

@@ -47,6 +47,8 @@ export const australiaRoutes: RouteDef[] = [
       { name: "Moreton Island", x: 801, y: 356 },
       { name: "Rainbow Beach", x: 799, y: 334 },
       { name: "1770", x: 785, y: 302 },
+      // Mackay: kuststad, vertrekpunt naar Eungella en Cape Hillsborough
+      { name: "Mackay", x: 747, y: 245 },
       { name: "Eungella National Park", x: 737, y: 245 },
       { name: "Cape Hillsborough", x: 745, y: 240 },
       { name: "Mission Beach", x: 699, y: 186 },
@@ -60,6 +62,9 @@ export const australiaRoutes: RouteDef[] = [
       { name: "Rottnest Island", img: au("west-2"), x: 209, y: 450 },
       backToMainland,
       { name: "Pinnacles Desert", img: au("west-pinnacles"), x: 214, y: 420 },
+      // Jurien Bay en Geraldton: posities berekend vanaf Perth, Kalbarri en Exmouth op deze kaart
+      { name: "Jurien Bay", img: au("west-jurien-bay"), x: 211, y: 415 },
+      { name: "Geraldton", img: au("west-geraldton"), x: 205, y: 387 },
       { name: "Hutt Lagoon", img: au("west-hutt-lagoon"), x: 201, y: 376 },
       { name: "Kalbarri National Park", img: au("west-3"), x: 199, y: 367 },
       { name: "Shark Bay", img: au("west-shark-bay"), x: 199, y: 341 },
@@ -76,6 +81,7 @@ export const australiaRoutes: RouteDef[] = [
       { name: "Rottnest Island", img: au("south-rottnest"), x: 209, y: 450 },
       backToMainland,
       { name: "", img: "", x: 219, y: 470, via: true },
+      { name: "Busselton & Dunsborough", img: au("south-busselton"), x: 213, y: 475 },
       { name: "Margaret River", img: au("south-2"), x: 210, y: 484 },
       { name: "Pemberton", img: au("south-3"), x: 223, y: 492 },
       { name: "Denmark", img: au("south-4"), x: 239, y: 500 },

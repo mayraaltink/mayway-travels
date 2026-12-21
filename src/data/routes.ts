@@ -109,9 +109,14 @@ export const australiaRoutes: RouteDef[] = [
       { name: "Adelaide River", img: au("top-7"), x: 484, y: 89 },
       { name: "Kakadu National Park", img: au("top-2"), x: 502, y: 91 },
       { name: "Yellow Water", img: au("top-yellow-water"), x: 496, y: 95 },
-      { name: "Gunlom Falls", img: au("top-4"), x: 498, y: 105 },
       { name: "Katherine Gorge", img: au("top-6"), x: 494, y: 119 },
       { name: "Litchfield National Park", img: au("top-3"), x: 469, y: 99 },
+    ],
+    extras: [
+      { name: "Jim Jim Falls", x: 505, y: 98 },
+      { name: "Maguk (Barramundi Gorge)", x: 500, y: 101 },
+      { name: "Upper Ikoymarrwa Falls", x: 502, y: 103 },
+      { name: "Gunlom Falls", x: 498, y: 105 },
     ],
   },
 ];

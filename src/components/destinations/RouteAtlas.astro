@@ -164,7 +164,7 @@ const clientData = routes.map((r) => ({
   // alleen routes met `photos: true` tonen een foto per stop; de rest alleen naam + tekst
   photos: !!r.photos,
   // korte tekst per stop (optioneel) uit ui.ts: `stop.<naam>`, bijv. stop.hutt-lagoon
-  stops: r.stops.map((s) => ({ name: s.name, img: s.img, pos: s.pos ?? "", desc: text(`stop.${stopKey(s.name)}`) })),
+  stops: r.stops.map((s) => ({ name: s.name, img: s.img, pos: s.pos ?? "", landscape: !!s.landscape, desc: text(`stop.${s.text ?? stopKey(s.name)}`) })),
 }));
 ---
 
@@ -751,7 +751,7 @@ const clientData = routes.map((r) => ({
     vb: number[];
     mvb: number[];
     photos: boolean;
-    stops: { name: string; img: string; pos: string; desc: string }[];
+    stops: { name: string; img: string; pos: string; landscape: boolean; desc: string }[];
   };
 
   document.querySelectorAll<HTMLElement>("[data-route-atlas]").forEach((root) => {
@@ -985,7 +985,12 @@ const clientData = routes.map((r) => ({
       // routes zonder foto's: fotovak verbergen en de afbeelding ook niet laden
       const withPhotos = routes[routeIdx].photos;
       photo.parentElement!.classList.toggle("hidden", !withPhotos);
-      sheetPhoto.parentElement!.classList.toggle("hidden", !withPhotos);      photo.alt = stop.name;
+      sheetPhoto.parentElement!.classList.toggle("hidden", !withPhotos);
+      // liggende foto (bijv. Glenorchy): liggend kader, zodat de hele foto in beeld blijft
+      const ratio = stop.landscape ? "4 / 3" : "";
+      photo.parentElement!.style.aspectRatio = ratio;
+      sheetPhoto.parentElement!.style.aspectRatio = ratio;
+      sheetPhoto.parentElement!.style.maxWidth = ratio ? "none" : "";      photo.alt = stop.name;
       photo.classList.remove("is-broken");
       if (withPhotos) photo.src = stop.img;
       photo.style.objectPosition = stop.pos;

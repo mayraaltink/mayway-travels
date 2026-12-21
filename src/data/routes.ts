@@ -4,7 +4,9 @@
 
 // via: onzichtbaar tussenpunt (geen pin/nummer), alleen om de lijn over land te laten lopen
 // pos (optioneel): welk deel van de foto in beeld blijft, bijv. "right center" of "50% 70%"
-export type RouteStop = { name: string; img: string; x: number; y: number; via?: boolean; pos?: string };
+// text (optioneel): eigen tekstsleutel (`stop.<text>` in ui.ts) als dezelfde plek in een andere route een andere tekst heeft
+// landscape (optioneel): liggende foto in een liggend kader (4:3), zodat de hele foto in beeld blijft
+export type RouteStop = { name: string; img: string; x: number; y: number; via?: boolean; pos?: string; text?: string; landscape?: boolean };
 
 // Na Rottnest Island terug naar het vasteland (Fremantle), zodat de lijn niet over zee loopt
 const backToMainland: RouteStop = { name: "", img: "", x: 222, y: 453, via: true };
@@ -150,30 +152,14 @@ export const newZealandRoutes: RouteDef[] = [
     key: "routes.nz.southisland",
     stops: [
       { name: "Christchurch", img: nz("canterbury-2"), x: 224, y: 439 },
-      // net landinwaarts langs de oostkust
-      { name: "", img: "", x: 229, y: 422, via: true },
-      { name: "", img: "", x: 240, y: 406, via: true },
-      { name: "", img: "", x: 247, y: 397, via: true },
-      { name: "", img: "", x: 251, y: 391, via: true },
-      { name: "", img: "", x: 256, y: 388, via: true },
-      { name: "Kaikōura", img: nz("canterbury-1"), x: 260, y: 387 },
-      { name: "", img: "", x: 262, y: 381, via: true },
-      { name: "Picton", img: nz("west-1"), x: 271, y: 336 },
-      // via Nelson om Tasman Bay heen
-      { name: "", img: "", x: 256, y: 345, via: true },
-      { name: "", img: "", x: 241, y: 348, via: true },
-      { name: "", img: "", x: 232, y: 335, via: true },
-      { name: "Abel Tasman", img: nz("west-2"), x: 236, y: 321 },
-      { name: "", img: "", x: 185, y: 370, via: true },
-      { name: "Punakaiki", img: nz("west-3"), x: 180, y: 375 },
-      // net landinwaarts, anders buigt de lijn de zee in
-      { name: "", img: "", x: 180, y: 381, via: true },
-      { name: "", img: "", x: 178.5, y: 388, via: true },
+      // dwars door de Zuidelijke Alpen naar de westkust (positie berekend vanaf Christchurch en Hokitika)
+      { name: "Arthur's Pass", img: nz("arthurs-pass"), x: 188, y: 413 },
       { name: "Hokitika", img: nz("west-4"), x: 168, y: 403 },
       { name: "Franz Josef", img: nz("west-5"), x: 139, y: 432 },
       { name: "Fox Glacier", img: nz("west-fox-glacier"), x: 134, y: 435 },
       { name: "Wānaka", img: nz("west-6"), x: 102, y: 492 },
-      { name: "Queenstown", img: nz("west-7"), x: 86, y: 507 },
+      // eigen tekst met verwijzing naar de route "Queenstown regio"
+      { name: "Queenstown", img: nz("west-7"), x: 86, y: 507, text: "queenstown-southisland" },
       { name: "Aoraki / Mount Cook", img: nz("canterbury-6"), x: 136, y: 448 },
       { name: "Lake Pukaki", img: nz("canterbury-5"), x: 138, y: 467 },
       { name: "Lake Tekapo", img: nz("canterbury-4"), x: 149, y: 460 },
@@ -186,7 +172,7 @@ export const newZealandRoutes: RouteDef[] = [
     photos: true,
     stops: [
       { name: "Queenstown", img: nzp("queenstown"), x: 86, y: 507 },
-      { name: "Glenorchy", img: nz("south-1"), x: 77, y: 499 },
+      { name: "Glenorchy", img: nzp("glenorchy"), x: 77, y: 499, landscape: true },
       { name: "", img: "", x: 86, y: 507, via: true },
       // Coronet Peak en Arrowtown liggen op de route over de Crown Range naar Wānaka
       { name: "Coronet Peak", img: nzp("coronet"), x: 88, y: 501 },
@@ -194,9 +180,11 @@ export const newZealandRoutes: RouteDef[] = [
       { name: "Wānaka", img: nzp("wanaka"), x: 102, y: 492 },
       { name: "", img: "", x: 86, y: 507, via: true },
       { name: "Te Anau", img: nzp("teanau"), x: 53, y: 525 },
-      // langs de Milford Road, tussen Te Anau en Milford Sound
-      { name: "Mirror Lakes", img: nzp("mirrorlake"), x: 57, y: 508 },
       { name: "Milford Sound", img: nzp("milford"), x: 61, y: 491 },
+    ],
+    // langs de Milford Road, tussen Te Anau en Milford Sound
+    extras: [
+      { name: "Mirror Lakes", x: 57, y: 508 },
     ],
   },
 ];

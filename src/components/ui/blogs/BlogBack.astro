@@ -1,0 +1,16 @@
+---
+// src/components/ui/blogs/BlogBack.astro
+// Terug-link bovenaan elke blog (desktop en mobiel): pijl + titel, zelfde stijl als "Back to Destinations"
+// op de bestemmingspagina's. Gaat naar de Australië-pagina, meteen bij de blogsectie (#blogs).
+// Onderaan de blog blijft de knop naar de volgende blog staan.
+const lang = (Astro.currentLocale === 'en' ? 'en' : 'nl') as 'nl' | 'en';
+const href = lang === 'en' ? '/en/destinations/australia#blogs' : '/nl/destinations/australia#blogs';
+const label = lang === 'en' ? 'Back to Australia' : 'Terug naar Australië';
+---
+
+<a href={href} class="mb-8 inline-flex items-center font-bold text-[#1CABB0] transition-colors hover:text-[#0F7C82] md:mb-10">
+  <svg xmlns="http://www.w3.org/2000/svg" class="mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+  </svg>
+  {label}
+</a>

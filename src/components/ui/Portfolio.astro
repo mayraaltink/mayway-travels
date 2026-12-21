@@ -56,21 +56,16 @@ const featuredCols = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-col
          Mobiel: titel en tekst links uitgelijnd, recht boven elkaar, met dezelfde zijmarge als de tekst bij "Hi, ik ben Mayra!";
          titel even groot als "Samen brengen we jouw merk tot leven." -->
 
-    {isHome ? (
-      <div class="grid gap-6 text-left md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-end md:gap-16">
-        <div>
-          <h2 class="px-3 text-4xl font-normal md:px-0 leading-[1.05] tracking-tight md:text-5xl">
-            <span class="block">{t('portfolio.home.title')}</span>
-            <b class="block font-semibold">{t('portfolio.home.titleBold')}</b>
-          </h2>
-        </div>
-        <p class="px-3 text-left text-[15px] leading-relaxed text-white/85 md:px-0 md:text-base">{t('portfolio.home.intro')}</p>
-      </div>
-    ) : (
+    <!-- For Brands: dezelfde kop met uitleg als op de homepagina -->
+    <div class="grid gap-6 text-left md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-end md:gap-16">
       <div>
-        <h2 class="text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">{t('portfolio.title')}</h2>
+        <h2 class="px-3 text-4xl font-normal md:px-0 leading-[1.05] tracking-tight md:text-5xl">
+          <span class="block">{t('portfolio.home.title')}</span>
+          <b class="block font-semibold">{t('portfolio.home.titleBold')}</b>
+        </h2>
       </div>
-    )}
+      <p class="px-3 text-left text-[15px] leading-relaxed text-white/85 md:px-0 md:text-base">{t('portfolio.home.intro')}</p>
+    </div>
 
     <!-- Uitgelichte video's (staand, zoals Reels). Mobiel: swipen, desktop: rij.
          Homepagina: links op halve hoogte van de eerste video de iconen van de socials, onder elkaar

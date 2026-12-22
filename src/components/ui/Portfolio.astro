@@ -64,7 +64,8 @@ const featuredCols = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-col
           <b class="block font-semibold">{t('portfolio.home.titleBold')}</b>
         </h2>
       </div>
-      <p class="px-3 text-left text-[15px] leading-relaxed text-white/85 md:px-0 md:text-base">{t('portfolio.home.intro')}</p>
+      <!-- pc: smallere tekst (max. 28rem), zodat de zinnen eerder naar de volgende regel gaan; rechts in de kolom -->
+      <p class="px-3 text-left text-[15px] leading-relaxed text-white/85 md:max-w-md md:justify-self-end md:px-0 md:text-base">{t('portfolio.home.intro')}</p>
     </div>
 
     <!-- Uitgelichte video's (staand, zoals Reels). Mobiel: swipen, desktop: rij.

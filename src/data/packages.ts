@@ -18,10 +18,10 @@ export type Package = {
 export const packages: Package[] = [
   {
     id: 'roadtrip',
-    name: { nl: 'Jouw socials, volledig ontzorgd', en: 'Your socials, fully taken care of' },
+    name: { nl: 'Jouw socials, volledig ontzorgd', en: 'Your socials: sorted' },
     intro: {
       nl: 'Van shoot tot post: ik film, edit en beheer jouw socials. Jij focust op je bedrijf, ik zorg dat het gezien wordt.',
-      en: 'From shoot to post: I film, edit and manage your socials. You focus on your business, I make sure it gets seen.',
+      en: 'From shoot to post, MAY WAYS takes care of your socials, so you can focus on your business while your brand stands out.',
     },
     price: { nl: 'Vanaf €1.495 per maand (excl. btw)', en: 'From €1,495 per month (excl. VAT)' },
     priceNotes: {
@@ -50,17 +50,17 @@ export const packages: Package[] = [
         'Maandelijkse resultatenanalyse',
       ],
       en: [
-        'Content shoots at your location, aligned with your monthly content calendar',
-        'Mobile-first video and photo, fully edited and ready to post',
-        'Reels editing with viral audio and current trends',
-        '8–10 posts per month, including 4 short-form videos per month',
-        '2 story sets per week',
-        'Story and graphic design in your brand style',
+        'On-location shoots, planned around your content calendar',
+        'Mobile-first video and photos, fully edited and ready to post',
+        'Reels edited with trending audio and current trends in mind',
+        '8–10 posts per month, including 4 short-form videos',
+        '2 Story sets per week',
+        'Stories and graphics designed in your brand style',
         'Engaging captions and relevant hashtags',
-        'Feed glow-up: optimising your bio, highlights and feed',
+        'Feed glow-up: your bio, highlights and feed optimised',
         'Monthly content calendar',
         'Scheduling and publishing at peak times',
-        'Community management: replying to DMs and comments',
+        'Community management: replying to comments and DMs',
         'Monthly performance analysis',
       ],
     },

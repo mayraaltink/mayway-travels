@@ -39,7 +39,13 @@ const featured = (isHome ? allFeatured.filter((item) => item.home).slice(0, 3) :
   .map((item) => ({ ...item, src: coverSrc(item.cover), videoUrl: videoSrc(item.video) }));
 
 // Overige content: kleinere reels onder de uitgelichte video's (linken naar Instagram)
-const more = isHome ? [] : allMore.map((item) => ({ ...item, src: coverSrc(item.cover), videoUrl: videoSrc(item.video) }));
+const more = isHome ? [] : allMore.map((item) => ({
+  ...item,
+  // titel per taal (bijv. { nl, en }) of één tekst voor beide talen
+  title: typeof item.title === 'object' ? item.title[lang as 'nl' | 'en'] : item.title,
+  src: coverSrc(item.cover),
+  videoUrl: videoSrc(item.video),
+}));
 
 // Alleen For Brands: grote liggende video (Ha Giang) over de volle breedte; de YouTube-video staat als blokje in `more`
 const bigVideo = { ...bigVideoData, src: coverSrc(bigVideoData.cover), videoUrl: videoSrc(bigVideoData.video) };

@@ -38,7 +38,7 @@ export const featured: FeaturedProject[] = [
   // volgorde: AJ Hackett → Island hopping → Pure Milford (deze drie op de homepagina), daarna Mojo Surf
   { brand: 'AJ Hackett', title: 'Face your fears', href: 'https://www.instagram.com/p/DZfxVNqNaAi/', cover: 'aj-hackett.jpg', video: 'aj-hackett.mp4', views: '68,9K', home: true },
   // Eigen content voor mijn persoonlijke Instagram
-  { brand: '@mayraaltink', title: 'Next stop: Nusa paradise', href: 'https://www.instagram.com/mayraaltink/', cover: 'boot-drone.jpg', video: 'boot-drone.mp4', views: '24,8K', home: true },
+  { brand: '@mayraaltink', title: 'Nusa paradise', href: 'https://www.instagram.com/mayraaltink/', cover: 'boot-drone.jpg', video: 'boot-drone.mp4', views: '24,8K', home: true },
   { brand: 'Pure Milford', title: "Into New Zealand's fjords", href: 'https://www.instagram.com/p/DZZD31-xcip/', cover: 'pure-milford.jpg', video: 'pure-milford.mp4', views: '15,8K', home: true },
   { brand: 'Mojo Surf', title: 'Learn to surf week', href: 'https://www.instagram.com/p/DVnsul6EX6v/', cover: 'mojo-surf.jpg', video: 'mojo-surf.mp4', views: '36,2K' },
 ];

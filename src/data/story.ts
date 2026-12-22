@@ -69,7 +69,7 @@ export const chapters: StoryChapter[] = [
       nl: [
         "Begin 2024 kwam ik na een reis door Azië terecht in **Sydney**. Ik werd verliefd op de sfeer van de stad en besloot er een tijdje te wonen en werken. Dat 'tijdje' groeide uiteindelijk uit tot **2,5 jaar avontuur in Australië**.",
         'Daar deed ik verder **marketing- en saleservaring** op in de **hospitality- en toerismebranche**, waar ik onder andere de beleving mocht vastleggen voor hun socials. Het idee van **MAY WAYS** werd geboren.',
-        'Ik reisde stad en land af naar mijn partners om hun ervaringen vast te leggen, **van Indonesië tot aan Nieuw-Zeeland**. Inmiddels werkt MAY WAYS samen met **meer dan 25 internationale partners**.',
+        'Ik reisde stad en land af naar mijn partners om hun ervaringen vast te leggen, **van Indonesië tot aan Nieuw-Zeeland**. Inmiddels werkt MAY WAYS samen met **meer dan 25 internationale partners**. En dit is nog maar het begin!',
       ],
       en: [
         'In early 2024, after travelling through Asia, I ended up in **Sydney**. I fell in love with the vibe of the city and decided to stay for a little while. That "little while" turned into **two and a half years in Australia**.',

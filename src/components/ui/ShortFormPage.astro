@@ -66,23 +66,23 @@ const content = {
     whatTitleBold: 'short-form content',
     whatParagraphs: [
       "**One swipe and you're gone. Social feeds are flooded with new videos every day, and people decide within seconds what's worth watching. Your video has to grab them from the very first frame.**",
-      "That's where MAY WAYS comes in. I find the moment that sparks curiosity, build a story around it and turn it into a 15 to 60-second video for Instagram Reels, TikTok or YouTube Shorts. Vertical, up close and full of life.",    ],
-    powerTitle: 'How short-form video content',
-    powerTitleBold: 'makes the difference',
+      "That's where MAY WAYS comes in. We find the moment that sparks curiosity, build a story around it and turn it into a 15 to 60-second video for Instagram Reels, TikTok or YouTube Shorts.",    ],
+    powerTitle: 'What short-form video',
+    powerTitleBold: 'does for your brand',
     reasons: [
-      { title: 'Reach beyond your followers', text: "Short videos are also shown to people who don't follow you yet. That's how you reach new people who fit your brand." },
-      { title: 'Where your audience is', text: 'Your audience spends time on TikTok, Instagram and YouTube every day, and everything there revolves around short, engaging videos.' },
-      { title: 'It sticks', text: 'Visuals, movement and sound get your vibe and message across in a few seconds, and that’s what people remember.' },
-      { title: 'Create once, use often', text: 'One video works on your socials, your website, in newsletters and in ads. That way you get more out of every shoot.' },
+      { title: 'Reach beyond your followers', text: "Short-form video is one of the fastest, most effective ways to get your brand in front of new people. Post consistently, and those viewers can become part of your community." },
+      { title: 'Where your audience is', text: 'Your audience spends time on TikTok, Instagram and YouTube every day. Short, engaging videos make your brand part of their daily scroll.' },
+      { title: 'Build brand recognition', text: 'Visuals, movement and sound bring your vibe and message across in seconds. The more often people see it, the sooner they recognise your brand.' },
+      { title: 'Multi-channel content', text: 'One video works across your socials, website, newsletters and ads. The more channels you use, the more people you reach.' },
     ],
     doTitle: 'This is',
     doTitleBold: 'how we work',
-    doIntro: 'Every short-form video revolves around one clear message. From concept to edit, we make sure it lands within seconds.',
+    doIntro: "Every video starts with one clear idea, whether that's a feeling, a story or a message worth sharing. From concept to final edit, we turn it into short-form video that people want to keep watching.",
     steps: [
-      { title: 'One video, one message', text: 'We come up with the concept, the message and the storyline. That way, every video is clear and to the point.' },
-      { title: 'Stopping the thumb', text: 'Every video opens with a hook: an image, a movement or a question that sparks curiosity right away.' },
-      { title: 'A story in seconds', text: 'Not just loose shots, but a mini storyline with a beginning and an end that gets your message across.' },
-      { title: 'Content that lasts', text: 'I film clips so the footage can later be used for new videos and multiple channels. That way we get the most out of every shoot.' },
+      { title: 'One video, one message', text: 'We develop the concept, message and storyline, so every video is clear and to the point.' },
+      { title: 'Stop the scroll', text: 'Every video opens with a hook: an image, a movement or a question that sparks curiosity right away.' },
+      { title: 'A story in seconds', text: 'More than a series of aesthetic shots: every video has a beginning, an end and a story that gets your message across.' },
+      { title: 'Content that lasts', text: "We film with reuse in mind, so your footage can be turned into new videos for multiple channels. That's how you get the most out of every shoot." },
     ],
     cta: 'Discuss the possibilities',
     videoLabel: 'Example of short-form content: bungy jump with AJ Hackett',
@@ -136,15 +136,18 @@ const content = {
           <!-- vier redenen met een icoon: mobiel onder elkaar, vanaf tablet twee aan twee -->
           <ol class="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-x-8">
             {content.reasons.map((r, i) => (
-              <li class="flex gap-3.5">
-                <!-- rondje even groot als de nummers bij "Zo pakken wij het aan" (h-10) -->
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1CABB0] text-white" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" set:html={reasonIcons[i]}></svg>
-                </span>
-                <div>
+              <li>
+                <!-- icoon naast de titel (verticaal in het midden), de tekst eronder.
+                     Vanaf tablet is de titelregel altijd even hoog (ruimte voor 2 regels), zodat de teksten
+                     naast elkaar op dezelfde hoogte beginnen, ook als een titel over twee regels loopt -->
+                <div class="flex items-center gap-3.5 sm:min-h-14">
+                  <!-- rondje even groot als de nummers bij "Zo pakken wij het aan" (h-10) -->
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1CABB0] text-white" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" set:html={reasonIcons[i]}></svg>
+                  </span>
                   <h3 class="text-base font-semibold leading-snug text-gray-900 md:text-lg">{r.title}</h3>
-                  <p class="mt-1 text-[15px] leading-relaxed text-gray-600 md:text-base">{r.text}</p>
                 </div>
+                <p class="mt-2 text-[15px] leading-relaxed text-gray-600 md:text-base">{r.text}</p>
               </li>
             ))}
           </ol>

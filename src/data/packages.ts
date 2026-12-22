@@ -21,7 +21,7 @@ export const packages: Package[] = [
     name: { nl: 'Jouw socials, volledig ontzorgd', en: 'Your socials: sorted' },
     intro: {
       nl: 'Van shoot tot post: ik film, edit en beheer jouw socials. Jij focust op je bedrijf, ik zorg dat het gezien wordt.',
-      en: 'From shoot to post, MAY WAYS takes care of your socials, so you can focus on your business while your brand stands out.',
+      en: 'From shoot to post, MAY WAYS takes care of your socials, so you can focus on your business while your visibility and online community keep growing.',
     },
     price: { nl: 'Vanaf €1.495 per maand (excl. btw)', en: 'From €1,495 per month (excl. VAT)' },
     priceNotes: {

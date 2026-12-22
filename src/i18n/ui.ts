@@ -75,9 +75,9 @@ export const ui = {
 
 'about.heading': 'Hi, I’m Mayra!',
 
-'about.intro.p1': "I believe the best stories come from staying curious and daring to think outside the box. That mindset hasn't just taken me to special places, it's also the foundation of my creative view on brands, experiences and content.",
+'about.intro.p1': "I believe the best stories come from staying curious and thinking outside the box. That mindset has not only taken me to incredible places, it's also the foundation of my creative approach to brands and content.",
 
-'about.intro.p2': "After two and a half years in Australia, everything comes together in MAY WAYS: my love for exploring, coming up with creative concepts and capturing special experiences in video content. From the first idea to the final edit and the visibility on your socials: I think along with you and translate the experience and message behind your brand into powerful content.",
+'about.intro.p2': "After ten years of adventure, including two and a half in Australia, my passions have come together in MAY WAYS: exploring, capturing real experiences and turning them into short-form videos that tell a story. From the first idea to the final edit and beyond, I'm with you every step of the way. Together, we'll bring your brand to life.",
 
 'about.intro.p3': '',
 
@@ -925,7 +925,7 @@ fiji_intro_cta: "Start planning your trip",
 
      //////////footer
     
-    'footer.description': 'We bring brands to life with creative content, unique brand experiences and authentic stories that inspire, connect and make an impact.',
+    'footer.description': 'We bring brands to life with short-form video content, brand experiences and authentic stories that inspire, connect and make an impact.',
     'footer.followTitle': 'Want to join our community?',
     'footer.followText': 'Follow my experiences on social media and discover daily inspiration, tips and hidden places.',
     'footer.copyright': 'All rights reserved',
@@ -1246,7 +1246,7 @@ fiji_intro_cta: "Start planning your trip",
 
 'about.intro.p1': 'Ik geloof dat de mooiste verhalen ontstaan door nieuwsgierig te blijven en out-of-the-box te durven denken. Die instelling heeft me niet alleen op bijzondere plekken gebracht, maar vormt ook de basis van mijn creatieve kijk op merken, ervaringen en content.',
 
-'about.intro.p2': 'Na 2,5 jaar in Australië komt alles samen in MAY WAYS: mijn liefde voor ontdekken, het bedenken van creatieve concepten en het vastleggen van bijzondere ervaringen in videocontent. Van het eerste idee tot de laatste edit én de zichtbaarheid op jouw socials: ik denk met je mee en vertaal de beleving en boodschap achter jouw merk naar krachtige content.',
+'about.intro.p2': 'Na tien jaar avontuur en 2,5 jaar in Australië komt alles samen in MAY WAYS: mijn liefde voor ontdekken, het bedenken van creatieve concepten en het vastleggen van bijzondere ervaringen in videocontent. Van het eerste idee tot de laatste edit én de zichtbaarheid op jouw socials: ik denk met je mee en vertaal de beleving en boodschap achter jouw merk naar krachtige content.',
 
 'about.intro.p3': '',
 
@@ -2020,7 +2020,7 @@ fiji_intro_cta: "Begin met het plannen van je reis",
   
 ///////Footer 
     
-'footer.description': 'Wij brengen merken tot leven met creatieve content, bijzondere merkbelevingen en authentieke verhalen die inspireren, verbinden en impact maken.',
+'footer.description': 'Wij brengen merken tot leven met short-form video content, bijzondere merkbelevingen en authentieke verhalen die inspireren, verbinden en impact maken.',
 
 
 'footer.followTitle': 'Ga je mee op avontuur?',

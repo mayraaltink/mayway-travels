@@ -270,7 +270,7 @@ export const ui = {
 'portfolio.title': 'More projects',
 'portfolio.home.title': 'The power of',
 'portfolio.home.titleBold': 'short-form content',
-'portfolio.home.intro': 'MAY WAYS creates short-form video for your socials. Shot vertically, made for mobile and built to bring your brand experience to life.',
+'portfolio.home.intro': 'MAY WAYS creates short-form videos for your socials. Shot vertically, made for mobile and built to bring your brand experience to life.',
 'portfolio.home.cta': 'Discover short-form content',
 'portfolio.view': 'Watch video',
 'portfolio.more': 'More content',
@@ -802,7 +802,7 @@ faq_sim_a_f:
 
     // destination pages - australia
     'aus.page.title': 'Australia',
-    'aus.page.desc': 'Australia is a land full of adventure, from rugged nature in the outback to hidden surf beaches. Admire the Sydney Opera House, dive into the underwater world of the Great Barrier Reef and hike through the Daintree, one of the oldest rainforests on earth. Drive straight through the red heart of the country and camp on K’gari, the largest sand island in the world: a trip Down Under is one you will never forget.',
+    'aus.page.desc': "Australia is made for adventure, from the rugged Outback to hidden surf beaches. Visit the Sydney Opera House, dive the Great Barrier Reef and hike through the Daintree, one of the oldest rainforests on earth. Drive straight through the red heart of the country and camp on K'gari, the largest sand island in the world. One trip Down Under and you'll never forget it.",
     'aus.page.capital': 'Canberra',
     'aus.page.language': 'English',
     'aus.page.currency': 'Australian Dollar (AUD)',

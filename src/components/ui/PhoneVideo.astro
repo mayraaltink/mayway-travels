@@ -3,8 +3,10 @@
 // Telefoon (licht schuin) waarin een eigen video speelt, 9:16. Gebruikt op de homepagina (MobileFirst)
 // en op de pagina Short-form video. De video laadt pas als hij in beeld komt en pauzeert buiten beeld.
 // icons: rondjes met de logo's van Instagram, TikTok en YouTube deels over de rand van de telefoon
-type Props = { src: string; poster: string; label: string; icons?: boolean };
-const { src, poster, label, icons = false } = Astro.props;
+// eager: video meteen laden en vanzelf (zonder geluid) afspelen bij het openen van de pagina, ook op iPhone
+//        (gebruikt op de pagina Short-form video, waar de telefoon op mobiel onder de tekst staat)
+type Props = { src: string; poster: string; label: string; icons?: boolean; eager?: boolean };
+const { src, poster, label, icons = false, eager = false } = Astro.props;
 ---
 
 <div class="relative">
@@ -14,12 +16,15 @@ const { src, poster, label, icons = false } = Astro.props;
     <div class="relative aspect-[9/19.5] overflow-hidden rounded-[2.25rem] bg-[#0F7C82]">
       <video
         data-phone-video
-        data-src={src}
+        data-src={eager ? undefined : src}
+        src={eager ? src : undefined}
+        data-eager={eager ? '' : undefined}
         poster={poster}
+        autoplay={eager}
         muted
         loop
         playsinline
-        preload="none"
+        preload={eager ? 'auto' : 'none'}
         aria-label={label}
         class="absolute inset-0 h-full w-full object-cover"
       ></video>
@@ -48,10 +53,21 @@ const { src, poster, label, icons = false } = Astro.props;
   // Video pas laden en afspelen als hij in beeld komt (scheelt data bij het openen van de pagina);
   // buiten beeld weer pauzeren
   document.querySelectorAll<HTMLVideoElement>('[data-phone-video]').forEach((video) => {
+    // iPhone speelt alleen vanzelf af als de video echt op stil staat en in de pagina speelt
+    video.muted = true;
+    video.playsInline = true;
     const start = () => {
       if (!video.src && video.dataset.src) video.src = video.dataset.src;
       video.play().catch(() => {});
     };
+    if ('eager' in video.dataset) {
+      // meteen starten bij het openen van de pagina; lukt dat niet (bijv. energiebesparingsmodus op iPhone),
+      // dan start hij bij de eerste aanraking van het scherm
+      start();
+      const onTouch = () => { if (video.paused) start(); };
+      document.addEventListener('touchstart', onTouch, { once: true, passive: true });
+      return;
+    }
     if (!('IntersectionObserver' in window)) return start();
     new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? start() : video.pause()));

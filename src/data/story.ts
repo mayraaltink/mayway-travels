@@ -28,14 +28,14 @@ export const chapters: StoryChapter[] = [
     title: { nl: 'Waar mijn avontuur begon', en: 'Where my adventure began' },
     paragraphs: {
       nl: [
-        'Mijn liefde voor ervaren begon al jong. De reizen die ik met mijn familie maakte naar **India en Zuid-Korea** wakkerden mijn nieuwsgierigheid naar de wereld aan. Die nieuwsgierigheid vormde de basis voor mijn eigen avontuur, dat begon toen ik **achttien** was.',
+        'Mijn liefde voor ervaren begon al jong. De reizen die ik met mijn familie maakte naar **India, Japan en Zuid-Korea** wakkerden mijn nieuwsgierigheid naar de wereld aan. Die nieuwsgierigheid vormde de basis voor mijn eigen avontuur, dat begon toen ik **achttien** was.',
         'Mijn eerste grote reis bracht me naar **Tanzania**, waar ik vrijwilligerswerk deed bij een childcareproject. Twee jaar later ging ik terug en bouwde ik drie maanden mee aan een project dat **straatkinderen toegang gaf tot onderwijs**. Kort daarna volgde mijn eerste **solo-backpackreis door Peru**, met een meerdaagse tocht diep de Amazone in.',
         'Inmiddels heb ik **meer dan 35 landen** bezocht. Elke reis heeft mijn creatieve horizon verbreed en me nieuwe verhalen, perspectieven en ervaringen gebracht die ik meeneem in mijn werk.',
       ],
       en: [
-        'My curiosity about the world started at a young age. Travelling with my family to **India and South Korea** opened my eyes to different cultures, places and ways of life. That curiosity soon grew into a desire to explore the world on my own, starting at just **eighteen**.',
+        'My love for experiences and adventure started young. The trips with my family to **India, Japan and South Korea** sparked my curiosity about the world. That curiosity laid the foundation for my own adventure, which began when I was **eighteen**.',
         'My first big adventure took me to **Tanzania**, where I volunteered at a childcare project. Two years later, I returned for three months to help develop an **educational project for children living on the streets**. Not long after, I set off on my first **solo backpacking trip through Peru**, including a multi-day trek deep into the Amazon.',
-        'Since then, I’ve travelled to **more than 35 countries**, each one broadening my creative horizon and bringing new stories, perspectives and experiences that I bring into my work.',
+        'I have now visited **more than 35 countries**. Every trip has broadened my creative horizon and brought me new stories, perspectives and experiences that I take into my work.',
       ],
     },
   },
@@ -48,12 +48,12 @@ export const chapters: StoryChapter[] = [
     title: { nl: 'Van backpack naar brand stories', en: 'From backpack to brand stories' },
     paragraphs: {
       nl: [
-        "Net **afgestudeerd als marketeer** trok ik met mijn camera de wereld over. Onderweg maakte ik **foto's en short-form video's** voor de socials van **toerismebedrijven**, en zo ontstonden mijn eerste projecten: met onder andere **Urang Utan Trekking** op Sumatra, **The Gibbon Experience** in Laos en **Palawan Camping** in de Filipijnen. Daarna woonde ik een tijd op **Bali**, waar ik de **socials van hotelketens** beheerde.",
+        "Net **afgestudeerd als marketeer** in 2022 trok ik met mijn camera de wereld over. Onderweg maakte ik **foto's en short-form video's** voor de socials van **toerismebedrijven**, en zo ontstonden mijn eerste projecten: met onder andere **Urang Utan Trekking** op Sumatra, **The Gibbon Experience** in Laos en **Palawan Camping** op de Filipijnen. Daarna woonde ik een tijd op **Bali**, waar ik de **socials van hotelketens** beheerde.",
         'Zo ontdekte ik wat ik het allerleukste vind: **échte ervaringen vertalen naar verhalen** die mensen inspireren, en merken op een **authentieke manier** zichtbaar maken.',
       ],
       en: [
-        'As a **graduated marketeer**, I set off to explore the world with my camera. Along the way, I started creating **photos and short-form videos** for the socials of **tourism brands**, which led to my first collaborations with **Urang Utan Trekking** in Sumatra, **The Gibbon Experience** in Laos and **Palawan Camping** in the Philippines. I later spent time living in **Bali**, where I managed **social media for hotel chains**.',
-        'These experiences helped me discover what I enjoy most: capturing the feeling of a place, **turning real experiences into stories** that inspire and helping brands connect with their audience through **authentic content**.',
+        'Just **graduated as a marketeer** in 2022, I set off to explore the world with my camera. Along the way, I started creating **photos and short-form videos** for the socials of **tourism brands**, which led to my first collaborations with **Urang Utan Trekking** in Sumatra, **The Gibbon Experience** in Laos and **Palawan Camping** in the Philippines. I later spent time living in **Bali**, where I managed **social media for hotel chains**.',
+        'That is how I discovered what I love most: **turning real experiences into stories** that inspire people, and making brands visible in an **authentic way**.',
       ],
     },
   },
@@ -72,8 +72,8 @@ export const chapters: StoryChapter[] = [
         'Ik reisde stad en land af naar mijn partners om hun ervaringen vast te leggen, **van Indonesië tot aan Nieuw-Zeeland**. Inmiddels werkt MAY WAYS samen met **meer dan 25 internationale partners**.',
       ],
       en: [
-        "In early 2024, after travelling through Asia, I ended up in **Sydney**. I quickly fell in love with the city's energy and decided to stay for a while. That little detour eventually turned into **two and a half years of living, working and exploring Australia**.",
-        'During that time, I gained **marketing and sales experience** in the **hospitality and tourism industry**, where, among other things, I got to capture the experience for their socials. That’s where the idea for **MAY WAYS** was born.',
+        "In early 2024, after travelling through Asia, I ended up in **Sydney**. I fell in love with the vibe of the city and decided to live and work there for a little while. That 'little while' eventually grew into **2.5 years of adventure in Australia**.",
+        'During that time, I gained **marketing and sales experience** in the **hospitality and tourism industry**, where I got to capture the experience for their socials. That’s where the idea for **MAY WAYS** was born.',
         'I travelled from city to city and country to country to my partners to capture their experiences, **from Indonesia all the way to New Zealand**. Today, MAY WAYS works with **more than 25 international partners**.',
       ],
     },

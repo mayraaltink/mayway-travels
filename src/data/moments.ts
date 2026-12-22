@@ -60,8 +60,8 @@ export const moments: Moment[] = [
     // ingezoomd op ons tweetjes onderaan het strand, zodat we boven de tekst staan
     zoom: { scale: 1.6, origin: '48% 100%' },
     story: {
-      nl: 'Op ongeveer 15 minuten rijden van het plaatsje Hamelin Bay, aan de zuidwestkust van Australië, vind je een van de mooiste stranden van West-Australië. Met onze 4WD reden we dwars door het duinlandschap richting de kust. Eenmaal aangekomen werden we beloond met het gevoel alsof je op een onbewoond eiland bent. Geen voetspoor te bekennen van andere mensen, witte zandstranden, het mooiste turquoise water en bizarre natuur.',
-      en: 'About a 15-minute drive from the small town of Hamelin Bay, on the southwest coast of Australia, you’ll find one of the most beautiful beaches in Western Australia. In our 4WD we drove right through the dunes towards the coast. Once we arrived, we were rewarded with the feeling of being on a deserted island. Not a single footprint of other people, white sandy beaches, the most beautiful turquoise water and incredible nature.',
+      nl: 'Op ongeveer 30 minuten rijden van het plaatsje Margaret River, aan de zuidwestkust van Australië, vind je een van de mooiste stranden van West-Australië: Hamelin Bay. Met onze 4WD reden we dwars door het duinlandschap richting de kust. Eenmaal aangekomen werden we beloond met het gevoel alsof je op een onbewoond eiland bent. Geen voetspoor te bekennen van andere mensen, witte zandstranden, het mooiste turquoise water en bizarre natuur.',
+      en: 'About a 30-minute drive from the small town of Margaret River, on the southwest coast of Australia, you’ll find one of the most beautiful beaches in Western Australia: Hamelin Bay. In our 4WD we drove right through the dunes towards the coast. Once we arrived, we were rewarded with the feeling of being on a deserted island. Not a single footprint of other people, white sandy beaches, the most beautiful turquoise water and incredible nature.',
     },
   },
   {

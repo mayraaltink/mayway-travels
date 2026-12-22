@@ -39,7 +39,7 @@ export const ui = {
 
 'hero.title1': 'The power of real experiences',
 'hero.title2': 'IN YOUR WAY',
-'hero.subtitle': 'The social media agency for brands with a story and an experience.',
+'hero.subtitle': 'We manage your social media and capture your experience in short-form video content.',
 'hero.shortForm.term': 'short-form',
 'hero.shortForm.definition': 'Short videos, usually under a minute: the Reels, TikToks and YouTube Shorts you see while scrolling on your phone. Short, catchy and straight to the point.',
 'hero.cta.primary': 'Discover more',
@@ -100,7 +100,7 @@ export const ui = {
 'community.hero.line': 'The best memories are made together.',
 'community.hero.location': 'Kakadu · Australia',
 'moments.title': 'MAY Moments',
-'moments.intro': 'A collection of adventures and experiences that will always stay with me. Swipe through and discover my MAY MOMENTS.',
+'moments.intro': 'A collection of adventures and experiences that will always stay with me. Swipe through and discover MAY MOMENTS.',
 'cmoments.title': 'YOUR Moments',
 'cmoments.card.you': 'Your moment',
 'cmoments.card.text': 'Become part of the MAY WAY community.',
@@ -206,8 +206,8 @@ export const ui = {
 'forBrands.services.mission': 'I believe in the power of real experiences: showing what it is really like, so people want to experience it themselves.',
 'forBrands.services.more': 'Learn more',
 'home.services.more': 'Discover more',
-'home.services.1.text': 'Your brand has a story worth experiencing. Authentic content that brings its vibe to life and invites people to join, connect and experience it themselves.',
-'home.services.2.text': 'Bringing strategy, creativity and consistency together to build a social presence that connects with your audience and grows your community.',
+'home.services.1.text': 'The vibe of your brand, captured in content that makes people stop scrolling.',
+'home.services.2.text': 'Effortlessly visible. A permanent spot in your audience’s feed, without you spending time on it.',
 'home.services.3.text': 'Your story, shared with an adventurous community. Experiencing, capturing and sharing it together.',
 'forBrands.services.eyebrow': 'Services',
 'forBrands.services.heading': 'What I do for <b>your brand</b>',
@@ -902,7 +902,7 @@ fiji_intro_cta: "Start planning your trip",
     //////my story 
     'about.travelStory.title': 'My Passion for Travel',
 'about.travelStory.p1':
-  'My love for travel started at a young age. Family trips to India and South Korea sparked my curiosity about the world and laid the foundation for my own adventures, which began when I was eighteen.',
+  'My love for experiencing things started young. The trips I took with my family to India, Japan and South Korea sparked my curiosity about the world.',
 
 'about.travelStory.p2':
   'My first major journey took me to Tanzania, where I volunteered in a childcare project. Two years later, I returned for three months to help establish a project that gave street children access to education. Not long after, I embarked on my first solo backpacking trip through Peru, including a multi-day expedition deep into the Amazon rainforest.',
@@ -940,7 +940,7 @@ fiji_intro_cta: "Start planning your trip",
 
 // ENGLISH
 'home.about.title': "Hi, I'm Mayra!",
-'home.about.p1': "For more than five years, I’ve been capturing special moments through short-form video content. Whether it’s an unexpected hidden gem, a unique activity or a brand that dares to stand out, I love discovering the story behind it and turning it into creative content that inspires, connects and moves people.",
+'home.about.p1': "For more than five years, I’ve been capturing special moments through short-form video content. Whether it’s an unexpected hidden gem, a unique activity or a brand that dares to stand out, I love discovering the story behind it and turning it into creative content that inspires and connects people.",
 'home.about.p2': "After more than two and a half years living in Australia, my adventurous perspective shapes how I explore, create and tell stories.",
 'home.about.cta': "Get to know me better",
 
@@ -1284,7 +1284,7 @@ fiji_intro_cta: "Start planning your trip",
     'contact.form.companyLabel': 'Bedrijf (optioneel)',
     'contact.form.companyPlaceholder': 'Naam van je merk of bedrijf',
     'contact.form.subjectLabel': 'Waar gaat het over?',
-    'contact.form.subjects': 'Social media beheer|Content creatie|Samenwerking|Community|Anders, namelijk:',
+    'contact.form.subjects': 'Social media beheer|Contentcreatie|Samenwerking|Community|Anders, namelijk:',
     'contact.form.otherPlaceholder': 'Waar gaat je bericht over?',
     'contact.form.messageLabel': 'Bericht',
     'contact.form.messagePlaceholder': 'Vertel iets over je merk, je idee of je vraag...',
@@ -1998,7 +1998,7 @@ fiji_intro_cta: "Begin met het plannen van je reis",
     ////////////mijn verhaal 
     'about.travelStory.title': 'Mijn passie voor reizen',
 'about.travelStory.p1':
-  'Mijn liefde voor reizen begon al op jonge leeftijd. Reizen naar India en Zuid-Korea met mijn familie wakkerden mijn nieuwsgierigheid naar de wereld aan en vormden de basis voor mijn eigen avontuur, dat begon toen ik achttien was.',
+  'Mijn liefde voor ervaren begon al jong. De reizen die ik met mijn familie maakte naar India, Japan en Zuid-Korea wakkerden mijn nieuwsgierigheid naar de wereld aan.',
 
 'about.travelStory.p2':
   'Mijn eerste grote reis bracht me naar Tanzania, waar ik vrijwilligerswerk deed binnen een childcare project. Twee jaar later keerde ik terug om drie maanden lang mee te bouwen aan een project dat straatkinderen toegang gaf tot onderwijs. Niet veel later volgde mijn eerste solo backpackreis door Peru, inclusief een meerdaagse tocht diep door de Amazone.',

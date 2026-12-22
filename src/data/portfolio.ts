@@ -44,7 +44,7 @@ export const featured: FeaturedProject[] = [
 
 export const more: MoreProject[] = [
   // TikTok: Vital Acne Instituut (voedselintolerantie testen)
-  { type: 'video', href: 'https://www.tiktok.com/@mayraxaltink/video/7709974205395143968', cover: 'intolerantie.jpg', views: '452K', brand: 'Vital Acne Instituut', title: 'Voedselintolerantie testen',
+  { type: 'video', href: 'https://www.tiktok.com/@mayraxaltink/video/7709974205395143968', cover: 'intolerantie.jpg', views: '354K', brand: 'Vital Acne Instituut', title: 'Voedselintolerantie testen',
     // ingezoomd (1,22×) zodat de tekst in de video ongeveer even groot is als bij de pannenkoekenboot,
     // en zo gericht (41% van boven) dat hij ook op dezelfde hoogte staat (±19% van boven)
     coverStyle: 'transform: scale(1.22); transform-origin: 50% 41%' },
@@ -53,7 +53,7 @@ export const more: MoreProject[] = [
 ];
 
 // Grote liggende video bij "Meer projecten" (For Brands), over de volle breedte boven de blokjes. Eigen bestand, 1080p.
-export const bigVideo = { video: 'hagiang.mp4', cover: 'hagiang.jpg', brand: "Mama's Homestay", title: 'Ha Giang: 4 days looped', views: '36K' };
+export const bigVideo = { video: 'hagiang.mp4', cover: 'hagiang.jpg', brand: "Mama's Homestay", title: 'Ha Giang: 4 days looped', views: '37K' };
 
 export type PhotoProject = {
   brand?: string;

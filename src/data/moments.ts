@@ -23,7 +23,7 @@ export const moments: Moment[] = [
     location: 'Katherine · Australië',
     story: {
       nl: 'De Katherine Gorge ligt in het indrukwekkende Nitmiluk National Park, op ongeveer drie uur rijden van Darwin in het noorden van Australië. Je kunt de kloven vanaf het water ontdekken per kano of boot, maar ook vanuit de lucht bewonderen tijdens een spectaculaire helikoptervlucht.\n\nIn een vlucht van 25 minuten vlieg je dwars over de diepe kloven. Pas vanuit de lucht zie je hoe uitgestrekt, ruig en indrukwekkend dit landschap werkelijk is.',
-      en: 'Katherine Gorge lies in the impressive Nitmiluk National Park, about a three-hour drive from Darwin in the north of Australia. You can explore the gorges from the water by canoe or boat, but you can also admire them from the air on a spectacular helicopter flight.\n\nIn a 25-minute flight you fly right across the deep gorges. Only from the air do you see how vast, rugged and impressive this landscape really is.',
+      en: "Katherine Gorge lies in the stunning Nitmiluk National Park, around three hours' drive south of Darwin in Australia's Northern Territory. You can explore it from the water by canoe or boat, but the most spectacular view is from the air.\n\nA 25-minute helicopter flight takes you right over the deep gorges. Only from above do you realise just how vast, rugged and impressive this landscape really is.",
     },
   },
   {
@@ -32,7 +32,7 @@ export const moments: Moment[] = [
     location: 'Kilimanjaro · Tanzania',
     story: {
       nl: 'Een van de meest bijzondere en tegelijkertijd bizarre avonturen die ik ooit heb meegemaakt: het beklimmen van de 5.895 meter hoge Kilimanjaro in Tanzania. In zes dagen tijd volgden we de Machame-route, waarbij we iedere dag door een compleet ander landschap trokken. Van tropisch regenwoud naar uitgestrekte heidevelden, en uiteindelijk een bijna buitenaards maanlandschap.',
-      en: 'One of the most special and at the same time surreal adventures I have ever experienced: climbing the 5,895-metre-high Kilimanjaro in Tanzania. Over six days we followed the Machame route, passing through a completely different landscape every day. From tropical rainforest to vast heathland, and finally an almost otherworldly moonscape.',
+      en: "Climbing Kilimanjaro is one of the most special and surreal adventures I've ever experienced. At 5,895 metres, it's the highest mountain in Africa, and every step towards the top takes you further from the world you know.\n\nWe spent six days on the Machame route, walking through a completely different landscape each day: from tropical rainforest to vast heathland, and finally an almost otherworldly moonscape.\n\nStep by step, I learned what \"enjoy the journey\" really means: the way up is worth so much more than just standing at the top.",
     },
   },
   {
@@ -41,7 +41,7 @@ export const moments: Moment[] = [
     location: 'Sahara · Marokko',
     story: {
       nl: 'We startten onze roadtrip in Marrakech en reden vanuit daar richting het Atlasgebergte, om vervolgens door te reizen naar de Sahara. Hier lieten we de auto achter en werden we op kamelen naar ons kamp midden in de woestijn gebracht. Een van de mooiste zonsondergangen die ik heb gezien! Een bijzonder gevoel om zo ver van de bewoonde wereld te zijn, omringd door eindeloze zandduinen onder de sterrenhemel ’s nachts.',
-      en: 'We started our road trip in Marrakech and drove from there towards the Atlas Mountains, before continuing on to the Sahara. Here we left the car behind and were taken by camel to our camp in the middle of the desert. One of the most beautiful sunsets I have ever seen! A special feeling to be so far from civilisation, surrounded by endless sand dunes under the starry night sky.',
+      en: "We started our road trip in Marrakech and drove through the Atlas Mountains to the edge of the Sahara. There, we left the car behind and travelled by camel to our camp in the middle of the desert.\n\nThat evening, we watched one of the most beautiful sunsets I've ever seen. Being so far from civilisation, surrounded by endless dunes under a sky full of stars, is a feeling I'll never forget.",
     },
   },
   {
@@ -50,7 +50,7 @@ export const moments: Moment[] = [
     location: 'Rotorua · Nieuw-Zeeland',
     story: {
       nl: 'Midden in Rotorua, op het Noordereiland van Nieuw-Zeeland, vind je het bijzondere Redwoods Forest. Hier wandel je tussen gigantische Californische redwoodbomen die soms wel 75 meter hoog zijn. Vooral de Redwoods Treewalk is een aanrader! Je koopt een ticket voor een wandeling over hangbruggen hoog tussen de bomen. Ga vooral in de avond, wanneer honderden lantaarns en lichtinstallaties het bos verlichten. Het voelt alsof je midden in een Disneyfilm bent beland!',
-      en: 'In the middle of Rotorua, on New Zealand’s North Island, you’ll find the special Redwoods Forest. Here you walk among giant Californian redwoods that can reach up to 75 metres tall. The Redwoods Treewalk in particular is a must! You buy a ticket for a walk across suspension bridges high up between the trees. Go in the evening if you can, when hundreds of lanterns and light installations light up the forest. It feels like you’ve landed in the middle of a Disney film!',
+      en: "Just outside the centre of Rotorua, on New Zealand's North Island, you'll find the magical Redwoods forest. Here, you walk among giant Californian redwoods that reach up to 75 metres.\n\nThe Redwoods Treewalk is a must: a ticketed walk across suspension bridges, high up between the trees. Go in the evening if you can, when lanterns and light installations make the whole forest glow. It feels like stepping into a fairytale!",
     },
   },
   {

@@ -43,7 +43,7 @@ export const ui = {
 'hero.shortForm.term': 'short-form',
 'hero.shortForm.definition': 'Short videos, usually under a minute: the Reels, TikToks and YouTube Shorts you see while scrolling on your phone. Short, catchy and straight to the point.',
 'hero.cta.primary': 'Discover more',
-'hero.cta.secondary': 'Book an intro call',
+'hero.cta.secondary': 'Get in touch',
 'hero.location': 'Sydney · Australia',
 
 // home services
@@ -271,7 +271,7 @@ export const ui = {
 'portfolio.title': 'More projects',
 'portfolio.home.title': 'The power of',
 'portfolio.home.titleBold': 'short-form content',
-'portfolio.home.intro': 'At MAY WAYS, we create short, powerful video content for your socials. Vertical, mobile-first videos that bring your brand experience to life.',
+'portfolio.home.intro': 'At MAY WAYS, we create short-form video for your socials. Shot vertically, made for mobile, and built to bring your brand experience to life.',
 'portfolio.home.cta': 'Discover short-form content',
 'portfolio.view': 'Watch video',
 'portfolio.more': 'More content',
@@ -940,8 +940,8 @@ fiji_intro_cta: "Start planning your trip",
 
 // ENGLISH
 'home.about.title': "Hi, I'm Mayra!",
-'home.about.p1': "For more than five years, I’ve been capturing special moments through short-form video content. Whether it’s an unexpected hidden gem, a unique activity or a brand that dares to stand out, I love discovering the story behind it and turning it into creative content that inspires and connects people.",
-'home.about.p2': "After more than two and a half years living in Australia, my adventurous perspective shapes how I explore, create and tell stories.",
+'home.about.p1': "For more than five years, I've been capturing experiences in short-form video. Whether it's a hidden gem, a unique activity or a brand that dares to stand out, I love discovering the story behind it and turning it into content that inspires and connects people.",
+'home.about.p2': "Ten years of travelling the world, including more than two and a half years in Australia, have broadened my creative horizons and shaped how I create and tell stories today.",
 'home.about.cta': "Get to know me better",
 
 // New Zealand ////////////////////////////////////////////////////////////////
@@ -1433,7 +1433,7 @@ Met MAY WAYS wil ik je inspireren om nieuwsgierig te blijven, je grenzen te verl
 'community.hero.line': 'Samen creëren we momenten die bijblijven.',
 'community.hero.location': 'Kakadu · Australië',
 'moments.title': 'MAY Moments',
-'moments.intro': 'Een verzameling van avonturen en ervaringen die me altijd bijblijven. Swipe mee en ontdek mijn MAY MOMENTS.',
+'moments.intro': 'Een verzameling van avonturen en ervaringen die me altijd bijblijven. Ontdek MAY MOMENTS.',
 'cmoments.title': 'YOUR Moments',
 'cmoments.card.you': 'Jouw moment',
 'cmoments.card.text': 'Word onderdeel van de MAY WAY community.',
@@ -2033,7 +2033,7 @@ fiji_intro_cta: "Begin met het plannen van je reis",
 // DUTCH
 'home.about.title': "Hi, ik ben Mayra!",
 'home.about.p1': "Al ruim vijf jaar leg ik bijzondere momenten vast in de vorm van short-form videocontent. Of het nu gaat om een verrassende hotspot, een unieke activiteit of een merk dat nét even anders durft: ik ontdek graag het verhaal erachter en vertaal dit naar creatieve content die inspireert, verbindt en mensen in beweging brengt.",
-'home.about.p2': "Na ruim 2,5 jaar leven in Australië neem ik mijn avontuurlijke blik mee in alles wat ik maak.",
+'home.about.p2': "Na tien jaar over de wereld reizen en ruim tweeënhalf jaar wonen in Australië neem ik mijn avontuurlijke blik mee in alles wat ik creëer.",
 'home.about.cta': "Leer mij beter kennen",
 
 // Nieuw-Zeeland ///////////////////////////////////////////////////////////////

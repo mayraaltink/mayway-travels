@@ -204,11 +204,13 @@ const messages = {
       try {
         const data = Object.fromEntries(new FormData(form));
         data.replyto = data.email;
-        // Zelf ingevuld onderwerp meesturen als onderwerp
-        if (!otherInput.hidden && data.onderwerp_anders) data.onderwerp = `${data.onderwerp} ${data.onderwerp_anders}`;
-        delete data.onderwerp_anders;
+        // Sheet: gekozen knop als categorie, de zelf ingevulde toelichting ("Anders, namelijk: …") als onderwerp
+        const toelichting = !otherInput.hidden && data.onderwerp_anders ? data.onderwerp_anders : '';
         logToSheet({ bron: 'Contactformulier', naam: data.naam, email: data.email, bedrijf: data.bedrijf,
-          onderwerp: data.onderwerp, bericht: data.bericht, botcheck: data.botcheck });
+          categorie: data.onderwerp, onderwerp: toelichting, bericht: data.bericht, botcheck: data.botcheck });
+        // Mail: zelf ingevuld onderwerp meesturen als onderwerp
+        if (toelichting) data.onderwerp = `${data.onderwerp} ${toelichting}`;
+        delete data.onderwerp_anders;
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

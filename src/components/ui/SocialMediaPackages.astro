@@ -153,7 +153,7 @@ const messages = { sending: t('pkg.form.sending'), error: t('pkg.form.error') };
     try {
       const data = Object.fromEntries(new FormData(form));
       // CRM-sheet "MAY WAYS – Aanvragen CRM": alleen de aanvraag zelf, geen pakket
-      logToSheet({ bron: 'Kennismakingsformulier', onderwerp: 'Gratis kennismaking social media',
+      logToSheet({ bron: 'Social media pakket', onderwerp: 'Gratis kennismaking social media',
         naam: data.naam, email: data.email, bedrijf: data.bedrijf, instagram: data.instagram,
         bericht: data.bericht, botcheck: data.botcheck });
       const res = await fetch('https://api.web3forms.com/submit', {

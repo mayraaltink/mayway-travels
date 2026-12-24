@@ -45,7 +45,15 @@ function t(key: string) {
     <!-- Right Section: Form (Added pt-24 and md:pt-32 to create a buffer for the navbar) -->
     <div class="w-full md:w-7/12 bg-[#F9FBFB] px-6 pt-20 pb-12 md:px-14 md:pt-32 md:pb-16 text-gray-800">
       
-      <form id="route-planner-form" class="space-y-10 max-w-2xl mx-auto" data-unsure={t('planner.unsure')}>
+      <form id="route-planner-form" class="space-y-10 max-w-2xl mx-auto" data-unsure={t('planner.unsure')} data-msg={JSON.stringify({
+        sending: t('planner.msg.sending'),
+        successTitle: t('planner.msg.successTitle'),
+        successText: t('planner.msg.successText'),
+        errorTitle: t('planner.msg.errorTitle'),
+        errorText: t('planner.msg.errorText'),
+        connectionTitle: t('planner.msg.connectionTitle'),
+        connectionText: t('planner.msg.connectionText'),
+      })}>
         
         <!-- Web3Forms Hidden Inputs -->
         <input type="hidden" name="access_key" value="026a1614-327e-4e4b-bdb4-d41e59fe8520" />
@@ -319,9 +327,11 @@ function t(key: string) {
       }
 
       const originalBtnText = submitText.innerText;
-      
+      // meldingen in de taal van de pagina (staan in ui.ts onder planner.msg.*)
+      const msg = JSON.parse(form.getAttribute('data-msg') || '{}');
+
       submitBtn.disabled = true;
-      submitText.innerText = "Sending...";
+      submitText.innerText = msg.sending;
       submitSpinner.classList.remove("hidden");
       notificationBox.classList.add("hidden");
 
@@ -356,9 +366,9 @@ function t(key: string) {
         if (response.status == 200) {
           notificationBox.className = "mt-6 p-5 rounded-xl border bg-green-50 border-green-200 flex items-start gap-4 transition-all duration-300";
           notifyIcon.innerHTML = iconSuccess;
-          notifyTitle.innerText = "Itinerary Request Sent!";
+          notifyTitle.innerText = msg.successTitle;
           notifyTitle.className = "font-bold text-lg mb-1 text-green-900";
-          notifyDesc.innerText = "Thanks for your details. We're excited to start planning your perfect trip and will be in touch soon!";
+          notifyDesc.innerText = msg.successText;
           
           form.reset();
           populateDynamicFields();
@@ -366,18 +376,18 @@ function t(key: string) {
         } else {
           notificationBox.className = "mt-6 p-5 rounded-xl border bg-red-50 border-red-200 flex items-start gap-4 transition-all duration-300";
           notifyIcon.innerHTML = iconError;
-          notifyTitle.innerText = "Oops! Something went wrong.";
+          notifyTitle.innerText = msg.errorTitle;
           notifyTitle.className = "font-bold text-lg mb-1 text-red-900";
-          notifyDesc.innerText = json.message || "Please try again later.";
+          notifyDesc.innerText = msg.errorText;
         }
       })
       .catch((error) => {
         notificationBox.classList.remove("hidden");
         notificationBox.className = "mt-6 p-5 rounded-xl border bg-red-50 border-red-200 flex items-start gap-4 transition-all duration-300";
         notifyIcon.innerHTML = iconError;
-        notifyTitle.innerText = "Connection Error";
+        notifyTitle.innerText = msg.connectionTitle;
         notifyTitle.className = "font-bold text-lg mb-1 text-red-900";
-        notifyDesc.innerText = "Please check your internet connection and try again.";
+        notifyDesc.innerText = msg.connectionText;
       })
       .finally(function () {
         submitBtn.disabled = false;

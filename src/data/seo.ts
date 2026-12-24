@@ -155,12 +155,12 @@ export const pageSeo: Record<string, Record<Lang, Seo>> = {
     nl: {
       title: 'Routeplanner: jouw reis op maat | MAY WAYS',
       description:
-        'Vertel waar je naartoe wilt en hoe jouw ideale reis eruitziet. Wij vertalen jouw wensen naar een persoonlijk reisplan op maat.',
+        'Vertel waar je naartoe wilt en hoe jouw ideale reis eruitziet. Ik vertaal jouw wensen naar een persoonlijk reisplan op maat.',
     },
     en: {
       title: 'Route planner: your tailor-made trip | MAY WAYS',
       description:
-        'Tell us where you want to go and what your ideal trip looks like. We turn your wishes into a personal, tailor-made travel plan.',
+        'Tell me where you want to go and what your ideal trip looks like. I turn your wishes into a personal, tailor-made travel plan.',
     },
   },
   '/blogs/voorbereidingen': {
